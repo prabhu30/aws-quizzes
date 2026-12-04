@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AWS Certification Practice</title>
+    <meta
+      name="description"
+      content="Practice exams for AWS certifications. Cloud Practitioner (CLF-C02) is live, more are coming."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --paper: #f2f5f9;
+        --surface: #ffffff;
+        --ink: #17233d;
+        --ink-soft: #4a5873;
+        --line: #d9e1ec;
+        --navy: #1b2f57;
+        --amber: #f5a524;
+        --amber-ink: #3a2500;
+        --retire: #b4420f;
+        --retire-bg: #fdeee6;
+        --pill-bg: #e8edf4;
+        --dash: #8294b2;
+        --beta-ink: #8a5300;
+        --beta-line: #d99a2b;
+
+        --c-foundational: #0f7c8c;
+        --c-associate: #3556b8;
+        --c-professional: #7a3fb0;
+        --c-specialty: #b4420f;
+        --c-business: #2f7d4f;
+
+        --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+        --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+        color-scheme: light;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --paper: #121c33;
+          --surface: #1a2745;
+          --ink: #eaf0fa;
+          --ink-soft: #aab7d0;
+          --line: #2c3b60;
+          --navy: #2a4378;
+          --amber: #f5a524;
+          --amber-ink: #3a2500;
+          --retire: #ff9d73;
+          --retire-bg: #3a2420;
+          --pill-bg: #25345a;
+          --dash: #6f83ad;
+          --beta-ink: #f5c26b;
+          --beta-line: #b98a2f;
+          --c-foundational: #52d0e0;
+          --c-associate: #8fabff;
+          --c-professional: #c79cf2;
+          --c-specialty: #ff9d73;
+          --c-business: #7fd6a0;
+          color-scheme: dark;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--body);
+        font-size: 1rem;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--amber);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1.5rem;
+      }
+
+      /* Hero */
+      header.hero {
+        padding: 4.5rem 0 1rem;
+      }
+      .hero h1 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(2.4rem, 6.5vw, 4.4rem);
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        margin: 0 0 1.25rem;
+        max-width: 14ch;
+      }
+      .hero p.lede {
+        font-size: 1.15rem;
+        color: var(--ink-soft);
+        max-width: 52ch;
+        margin: 0;
+      }
+
+      /* Level sections */
+      main {
+        padding-bottom: 3rem;
+      }
+      section.level {
+        margin-top: 3rem;
+      }
+      main > section.level:first-child {
+        margin-top: 1.25rem;
+      }
+      .level-head {
+        display: flex;
+        align-items: baseline;
+        gap: 0.9rem;
+        padding-bottom: 0.9rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 2px solid var(--level, var(--ink));
+      }
+      .level-head h2 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1.6rem;
+        letter-spacing: -0.015em;
+        margin: 0;
+      }
+      .level-head p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+
+      .foundational {
+        --level: var(--c-foundational);
+      }
+      .associate {
+        --level: var(--c-associate);
+      }
+      .professional {
+        --level: var(--c-professional);
+      }
+      .specialty {
+        --level: var(--c-specialty);
+      }
+      .business {
+        --level: var(--c-business);
+      }
+
+      .grid {
+        display: grid;
+        gap: 1.1rem;
+        grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      }
+
+      /* Cards */
+      .card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        padding: 1.3rem 1.3rem 1.1rem;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        text-decoration: none;
+        min-height: 0;
+      }
+      .card .code {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: 1.6rem;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        color: var(--level);
+        margin-bottom: 0.5rem;
+      }
+      .card h3 {
+        font-family: var(--body);
+        font-weight: 600;
+        font-size: 1.05rem;
+        line-height: 1.3;
+        margin: 0;
+      }
+      .card p.desc {
+        margin: 0.2rem 0 0;
+        color: var(--ink-soft);
+        font-size: 0.93rem;
+      }
+      .card .foot {
+        margin-top: auto;
+        padding-top: 0.6rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        align-items: center;
+      }
+
+      .pill {
+        display: inline-block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        background: var(--pill-bg);
+        color: var(--ink-soft);
+      }
+      .pill.note {
+        background: transparent;
+        border: 1px solid var(--beta-line);
+        color: var(--beta-ink);
+        font-weight: 500;
+      }
+      .pill.retire {
+        background: var(--retire-bg);
+        color: var(--retire);
+      }
+
+      .card.soon {
+        background: transparent;
+        border: 1px dashed var(--dash);
+      }
+      .card.soon .code {
+        opacity: 0.85;
+      }
+
+      /* The live card */
+      a.card.live {
+        background: var(--navy);
+        border-color: var(--navy);
+        color: #fff;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+      a.card.live:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 30px rgba(27, 47, 87, 0.35);
+      }
+      a.card.live .code {
+        color: var(--amber);
+      }
+      a.card.live p.desc {
+        color: #cdd8ee;
+      }
+      a.card.live .pill.go {
+        background: var(--amber);
+        color: var(--amber-ink);
+        font-size: 0.88rem;
+        padding: 0.4rem 0.85rem;
+      }
+
+      footer {
+        padding: 1rem 0 3rem;
+      }
+      .foot-panel {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 2rem 3rem;
+        align-items: end;
+        background: var(--navy);
+        color: #fff;
+        border-radius: 18px;
+        padding: 2.25rem 2.25rem 2rem;
+      }
+      .foot-panel h2 {
+        font-family: var(--display);
+        font-weight: 700;
+        font-size: clamp(1.4rem, 3vw, 1.9rem);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0 0 1rem;
+        max-width: 22ch;
+      }
+      .foot-panel a.official {
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-underline-offset: 3px;
+      }
+      .foot-panel .legal {
+        margin: 0;
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: #b9c7e3;
+        border-left: 3px solid var(--amber);
+        padding-left: 1rem;
+      }
+      @media (max-width: 720px) {
+        .foot-panel {
+          grid-template-columns: 1fr;
+          padding: 1.75rem 1.5rem;
+        }
+      }
+
+      @media (max-width: 560px) {
+        header.hero {
+          padding: 3rem 0 0.75rem;
+        }
+        .level-head {
+          flex-direction: column;
+          gap: 0.2rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <h1>Practice for every AWS exam</h1>
+        <p class="lede">
+          Timed practice questions with explanations, built to get you exam
+          ready. Cloud Practitioner is live now. The other certifications are on
+          the way.
+        </p>
+      </div>
+    </header>
+
+    <main class="wrap" id="all-certifications">
+      <section class="level foundational" aria-labelledby="h-foundational">
+        <div class="level-head">
+          <h2 id="h-foundational">Foundational</h2>
+          <p>No prior AWS experience needed</p>
+        </div>
+        <div class="grid">
+          <a class="card live" href="clf-c02.html">
+            <div class="code">CLF-C02</div>
+            <h3>AWS Certified Cloud Practitioner</h3>
+            <p class="desc">
+              Core AWS concepts, services, security, and pricing.
+            </p>
+            <div class="foot"><span class="pill go">Start practice</span></div>
+          </a>
+          <div class="card soon">
+            <div class="code">AIF-C01</div>
+            <h3>AWS Certified AI Practitioner</h3>
+            <p class="desc">
+              Foundational AI, ML, and generative AI concepts on AWS.
+            </p>
+            <div class="foot"><span class="pill">Coming soon</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="level associate" aria-labelledby="h-associate">
+        <div class="level-head">
+          <h2 id="h-associate">Associate</h2>
+          <p>Role-based skills with some hands-on AWS experience</p>
+        </div>
+        <div class="grid">
+          <div class="card soon">
+            <div class="code">SAA-C03</div>
+            <h3>AWS Certified Solutions Architect Associate</h3>
+            <p class="desc">
+              Design secure, resilient, and cost-aware architectures.
+            </p>
+            <div class="foot"><span class="pill">Coming soon</span></div>
+          </div>
+          <div class="card soon">
+            <div class="code">DVA-C03</div>
+            <h3>AWS Certified Developer Associate</h3>
+            <p class="desc">Build, deploy, and debug applications on AWS.</p>
+            <div class="foot"><span class="pill">Coming soon</span></div>
+          </div>
+          <div class="card soon">
+            <div class="code">SOA-C03</div>
+            <h3>AWS Certified CloudOps Engineer Associate</h3>
+            <p class="desc">
+              Deploy, monitor, and operate workloads. Formerly SysOps
+              Administrator.
+            </p>
+            <div class="foot"><span class="pill">Coming soon</span></div>
+          </div>
+          <div class="card soon">
+            <div class="code">DEA-C01</div>
+            <h3>AWS Certified Data Engineer Associate</h3>
+            <p class="desc">
+              Data pipelines, storage, transformation, and governance.
+            </p>
+            <div class="foot"><span class="pill">Coming soon</span></div>
+          </div>
+          <div class="card soon">
+            <div class="code">MLA-C02</div>
+            <h3>AWS Certified Machine Learning Engineer Associate</h3>
+            <p class="desc">Build, deploy, and operate ML solutions on AWS.</p>
+            <div class="foot">
+              <span class="pill">Coming soon</span
+              ><span class="pill note">Exam in beta</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="level professional" aria-labelledby="h-professional">
+        <div class="level-head">
+          <h2 id="h-professional">Professional</h2>
+          <p>
+            Advanced design and operations, 2+ years of experience recommended
+          </p>
+        </div>
+        <div class="grid">
+          <div class="card soon">
+            <div class="code">SAP-C03</div>
+            <h3>AWS Certified Solutions Architect Professional</h3>
+            <p class="desc">
+              Complex, organization-wide architecture and migration design.
+            </p>
+            <div class="foot"><span class="pill">Coming soon</span></div>
+          </div>
+          <div class="card soon">
+            <div class="code">DOP-C02</div>
+            <h3>AWS Certified DevOps Engineer Professional</h3>
+            <p class="desc">
+              Automation, CI/CD, monitoring, and operations at scale.
+            </p>
+            <div class="foot"><span class="pill">Coming soon</span></div>
+          </div>
+          <div class="card soon">
+            <div class="code">AIP-C01</div>
+            <h3>AWS Certified Generative AI Developer Professional</h3>
+            <p class="desc">
+              Build production generative AI applications with foundation
+              models.
+            </p>
+            <div class="foot"><span class="pill">Coming soon</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="level specialty" aria-labelledby="h-specialty">
+        <div class="level-head">
+          <h2 id="h-specialty">Specialty</h2>
+          <p>Deep expertise in one domain</p>
+        </div>
+        <div class="grid">
+          <div class="card soon">
+            <div class="code">SCS-C03</div>
+            <h3>AWS Certified Security Specialty</h3>
+            <p class="desc">Protect AWS workloads, data, and identities.</p>
+            <div class="foot"><span class="pill">Coming soon</span></div>
+          </div>
+          <div class="card soon">
+            <div class="code">ANS-C01</div>
+            <h3>AWS Certified Advanced Networking Specialty</h3>
+            <p class="desc">
+              Design and secure complex networks on AWS and hybrid setups.
+            </p>
+            <div class="foot">
+              <span class="pill">Coming soon</span
+              ><span class="pill retire">Retires Dec 31, 2026</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="level business" aria-labelledby="h-business">
+        <div class="level-head">
+          <h2 id="h-business">Business</h2>
+          <p>For decision makers, no coding required</p>
+        </div>
+        <div class="grid">
+          <div class="card soon">
+            <div class="code">AIB-C01</div>
+            <h3>AWS Certified AI Business Strategist</h3>
+            <p class="desc">
+              AI strategy, business value, governance, and adoption at scale.
+            </p>
+            <div class="foot">
+              <span class="pill">Coming soon</span
+              ><span class="pill note">Exam in beta</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot-panel">
+          <div>
+            <h2>Exams change often. Confirm before you book.</h2>
+            <a
+              class="official"
+              href="https://aws.amazon.com/certification/"
+              target="_blank"
+              rel="noopener"
+              >AWS Certification site</a
+            >
+          </div>
+          <p class="legal">
+            An independent practice site, not affiliated with or endorsed by
+            Amazon Web Services. AWS and all related certification names are
+            trademarks of Amazon.com, Inc. or its affiliates.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

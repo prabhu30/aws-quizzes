@@ -424,6 +424,68 @@
         color: var(--ink);
         margin: 4px 0 0;
       }
+      .feedback .fb-head {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+      }
+      .fb-res {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        line-height: 1;
+      }
+      .fb-res > span {
+        display: flex;
+      }
+      .fb-res svg {
+        display: block;
+      }
+      .fb-ok {
+        color: var(--ok);
+      }
+      .fb-bad {
+        color: var(--bad);
+      }
+      .fb-ans {
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .reset {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .rs-q {
+        font-size: 13px;
+        color: #d5dded;
+      }
+      .ghost {
+        font: inherit;
+        font-size: 13px;
+        color: #d5dded;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        padding: 4px 12px;
+        cursor: pointer;
+      }
+      .ghost:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .ghost.danger {
+        background: #b42318;
+        border-color: #b42318;
+        color: #fff;
+      }
+      @media (max-width: 760px) {
+        .reset {
+          justify-content: flex-start;
+        }
+      }
       .action {
         font: inherit;
         font-weight: 500;
@@ -465,12 +527,11 @@
         <div>
           <p class="exam">AWS Certified Cloud Practitioner · CLF-C02</p>
           <h1>Section practice</h1>
-          <p>164 questions from 14 completed Udemy quiz reviews.</p>
+          <p>226 questions from 19 completed Udemy quiz reviews.</p>
           <details>
             <summary>Course coverage</summary>
             <p>
-              Quizzes 1–14 cover sections 3–16. Quizzes 15–19 had no completed
-              review on December 4, 2026. The separate 65-question practice exam
+              Quizzes 1–19 cover sections 3–21. The separate 65-question practice exam
               is outside this section quiz collection.
             </p>
             <ul id="missing"></ul>
@@ -492,6 +553,7 @@
             <p id="progress" aria-live="polite"></p>
             <div class="meter"><i id="meter"></i></div>
           </div>
+          <div class="reset" id="reset"></div>
           <p id="warning" role="status"></p>
         </div>
       </div>
@@ -514,7 +576,7 @@
                 "Routers cannot forward traffic to more than one server"
               ],
               "correct": [2],
-              "explanation": "Correct. With traditional IT you pay for rent, power, cooling and maintenance, and adding hardware takes time, so scaling is limited. The cloud externalizes all of this."
+              "explanation": "With traditional IT you pay for rent, power, cooling and maintenance, and adding hardware takes time, so scaling is limited. The cloud externalizes all of this."
             },
             {
               "i": 2,
@@ -526,7 +588,7 @@
                 "Trade capital expense for operational expense"
               ],
               "correct": [0],
-              "explanation": "Correct. In the cloud you scale based on actual measured usage instead of buying capacity in advance and hoping it matches demand."
+              "explanation": "In the cloud you scale based on actual measured usage instead of buying capacity in advance and hoping it matches demand."
             },
             {
               "i": 3,
@@ -538,7 +600,7 @@
                 "Hybrid cloud, with some servers kept on premises"
               ],
               "correct": [1],
-              "explanation": "Correct. With PaaS the provider manages everything from the runtime down to the networking; you only manage your applications and data."
+              "explanation": "With PaaS the provider manages everything from the runtime down to the networking; you only manage your applications and data."
             },
             {
               "i": 4,
@@ -550,7 +612,7 @@
                 "Compliance with data governance and legal requirements"
               ],
               "correct": [3],
-              "explanation": "Correct. Compliance is one of the four factors for choosing a Region: data may be legally required to stay in a given country, so the company should use a Region in France."
+              "explanation": "Compliance is one of the four factors for choosing a Region: data may be legally required to stay in a given country, so the company should use a Region in France."
             },
             {
               "i": 5,
@@ -562,7 +624,7 @@
                 "Amazon Rekognition"
               ],
               "correct": [2],
-              "explanation": "Correct. Amazon Route 53 is a global service, like IAM and CloudFront, so its console does not require a Region selection."
+              "explanation": "Amazon Route 53 is a global service, like IAM and CloudFront, so its console does not require a Region selection."
             },
             {
               "i": 6,
@@ -574,7 +636,7 @@
                 "Securing the AWS global network infrastructure"
               ],
               "correct": [1],
-              "explanation": "Correct. The customer is responsible for security IN the cloud: its data, operating systems, network and firewall configuration."
+              "explanation": "The customer is responsible for security IN the cloud: its data, operating systems, network and firewall configuration."
             }
           ]
         },
@@ -593,7 +655,7 @@
                 "An IAM group can contain users and IAM roles"
               ],
               "correct": [1],
-              "explanation": "Correct. A user can be in several groups (e.g. developers and audit team) and inherits the permissions of each. A user can also belong to no group at all."
+              "explanation": "A user can be in several groups (e.g. developers and audit team) and inherits the permissions of each. A user can also belong to no group at all."
             },
             {
               "i": 2,
@@ -605,14 +667,14 @@
                 "They are available in all Regions because IAM is a global service"
               ],
               "correct": [3],
-              "explanation": "Correct. IAM is a global service: the console shows 'Global' and users, groups, roles and policies apply across all Regions."
+              "explanation": "IAM is a global service: the console shows 'Global' and users, groups, roles and policies apply across all Regions."
             },
             {
               "i": 3,
               "text": "In an IAM policy statement, which element specifies whether the statement allows or denies access?",
               "choices": ["Effect", "Action", "Principal", "Resource"],
               "correct": [0],
-              "explanation": "Correct. Effect is either Allow or Deny and decides what happens to the listed actions."
+              "explanation": "Effect is either Allow or Deny and decides what happens to the listed actions."
             },
             {
               "i": 4,
@@ -624,7 +686,7 @@
                 "Only the permissions that all three policies have in common"
               ],
               "correct": [2],
-              "explanation": "Correct. A user inherits the policies of every group it is in, plus any policy attached directly (or inline). The permissions are combined."
+              "explanation": "A user inherits the policies of every group it is in, plus any policy attached directly (or inline). The permissions are combined."
             },
             {
               "i": 5,
@@ -636,7 +698,7 @@
                 "IAM password policy"
               ],
               "correct": [1],
-              "explanation": "Correct. A U2F / FIDO security key such as a YubiKey is a physical device, and one key can support multiple root and IAM users."
+              "explanation": "A U2F / FIDO security key such as a YubiKey is a physical device, and one key can support multiple root and IAM users."
             },
             {
               "i": 6,
@@ -648,7 +710,7 @@
                 "An IAM role for each user"
               ],
               "correct": [0],
-              "explanation": "Correct. An IAM password policy can set minimum length, required character types, password expiration and prevention of password reuse."
+              "explanation": "An IAM password policy can set minimum length, required character types, password expiration and prevention of password reuse."
             },
             {
               "i": 7,
@@ -660,7 +722,7 @@
                 "An IAM password policy"
               ],
               "correct": [2],
-              "explanation": "Correct. The AWS SDK is a language-specific library (Python, Java, JavaScript, etc.) embedded in your application to call AWS APIs programmatically, using access keys."
+              "explanation": "The AWS SDK is a language-specific library (Python, Java, JavaScript, etc.) embedded in your application to call AWS APIs programmatically, using access keys."
             },
             {
               "i": 8,
@@ -672,7 +734,7 @@
                 "They only work in the default Region set in aws configure"
               ],
               "correct": [1],
-              "explanation": "Correct. CLI calls are made as the IAM user, so they have exactly the same permissions as in the console. Removing the permissions causes access denied errors."
+              "explanation": "CLI calls are made as the IAM user, so they have exactly the same permissions as in the console. Removing the permissions causes access denied errors."
             },
             {
               "i": 9,
@@ -684,7 +746,7 @@
                 "IAM Access Advisor"
               ],
               "correct": [0],
-              "explanation": "Correct. AWS CloudShell is a browser-based terminal in the console with the AWS CLI preinstalled. It uses the credentials of the signed-in user and keeps files between sessions."
+              "explanation": "AWS CloudShell is a browser-based terminal in the console with the AWS CLI preinstalled. It uses the credentials of the signed-in user and keeps files between sessions."
             },
             {
               "i": 10,
@@ -696,7 +758,7 @@
                 "Attach an IAM role with the needed permissions to the instance"
               ],
               "correct": [3],
-              "explanation": "Correct. IAM roles give permissions to AWS services such as EC2 instances or Lambda functions, so they can perform actions on your behalf."
+              "explanation": "IAM roles give permissions to AWS services such as EC2 instances or Lambda functions, so they can perform actions on your behalf."
             },
             {
               "i": 11,
@@ -708,7 +770,7 @@
                 "The account password policy"
               ],
               "correct": [1],
-              "explanation": "Correct. The trusted entity (trust policy) states which principal can assume the role; choosing the EC2 service makes it a role for EC2 instances."
+              "explanation": "The trusted entity (trust policy) states which principal can assume the role; choosing the EC2 service makes it a role for EC2 instances."
             },
             {
               "i": 12,
@@ -720,7 +782,7 @@
                 "AWS CloudShell"
               ],
               "correct": [2],
-              "explanation": "Correct. IAM Access Advisor is user-level: it shows the service permissions granted to a user and when those services were last accessed, which helps apply least privilege."
+              "explanation": "IAM Access Advisor is user-level: it shows the service permissions granted to a user and when those services were last accessed, which helps apply least privilege."
             },
             {
               "i": 13,
@@ -732,7 +794,7 @@
                 "An AWS Budgets report"
               ],
               "correct": [0],
-              "explanation": "Correct. The IAM Credentials Report is a downloadable CSV covering all users in the account with password, MFA and access key status and dates."
+              "explanation": "The IAM Credentials Report is a downloadable CSV covering all users in the account with password, MFA and access key status and dates."
             },
             {
               "i": 14,
@@ -744,7 +806,7 @@
                 "Create a separate IAM user for the colleague with only the permissions needed"
               ],
               "correct": [3],
-              "explanation": "Correct. One IAM user should map to one physical person, and permissions should follow least privilege."
+              "explanation": "One IAM user should map to one physical person, and permissions should follow least privilege."
             },
             {
               "i": 15,
@@ -756,7 +818,7 @@
                 "Performing vulnerability analysis of the IAM service"
               ],
               "correct": [2],
-              "explanation": "Correct. Customers manage their users, groups, roles and policies, enable and enforce MFA, rotate keys, and review access patterns."
+              "explanation": "Customers manage their users, groups, roles and policies, enable and enforce MFA, rotate keys, and review access patterns."
             }
           ]
         },
@@ -775,7 +837,7 @@
                 "An IAM policy that denies all billable actions"
               ],
               "correct": [0],
-              "explanation": "Correct. AWS Budgets can send email alerts when actual or forecasted spend crosses a threshold; the zero spend template alerts as soon as spend exceeds $0.01."
+              "explanation": "AWS Budgets can send email alerts when actual or forecasted spend crosses a threshold; the zero spend template alerts as soon as spend exceeds $0.01."
             },
             {
               "i": 2,
@@ -787,7 +849,7 @@
                 "An EBS snapshot"
               ],
               "correct": [2],
-              "explanation": "Correct. EC2 User Data is a bootstrap script that runs once, at the instance's first launch, as the root user, to automate tasks such as installing updates and software."
+              "explanation": "EC2 User Data is a bootstrap script that runs once, at the instance's first launch, as the root user, to automate tasks such as installing updates and software."
             },
             {
               "i": 3,
@@ -799,7 +861,7 @@
                 "Neither address changes, because the instance keeps its ID"
               ],
               "correct": [1],
-              "explanation": "Correct. By default, a stopped and restarted instance can get a new public IPv4 address, but its private IPv4 address stays the same. (An Elastic IP gives a fixed public IP.)"
+              "explanation": "By default, a stopped and restarted instance can get a new public IPv4 address, but its private IPv4 address stays the same. (An Elastic IP gives a fixed public IP.)"
             },
             {
               "i": 4,
@@ -811,7 +873,7 @@
                 "Memory Optimized"
               ],
               "correct": [3],
-              "explanation": "Correct. Memory Optimized instances (e.g. the R family) give fast performance for workloads that process large data sets in memory, such as in-memory databases and real-time processing."
+              "explanation": "Memory Optimized instances (e.g. the R family) give fast performance for workloads that process large data sets in memory, such as in-memory databases and real-time processing."
             },
             {
               "i": 5,
@@ -823,7 +885,7 @@
                 "Each security group can be attached to only one EC2 instance"
               ],
               "correct": [1],
-              "explanation": "Correct. Security groups are firewalls with allow rules only; by default, inbound traffic is blocked and outbound traffic is authorized."
+              "explanation": "Security groups are firewalls with allow rules only; by default, inbound traffic is blocked and outbound traffic is authorized."
             },
             {
               "i": 6,
@@ -835,7 +897,7 @@
                 "The instance was launched from a custom AMI"
               ],
               "correct": [0],
-              "explanation": "Correct. A timeout when connecting to an EC2 instance (HTTP, SSH, etc.) is almost always a security group issue: the traffic is blocked before reaching the instance."
+              "explanation": "A timeout when connecting to an EC2 instance (HTTP, SSH, etc.) is almost always a security group issue: the traffic is blocked before reaching the instance."
             },
             {
               "i": 7,
@@ -847,7 +909,7 @@
                 "RDP on port 3389"
               ],
               "correct": [2],
-              "explanation": "Correct. EC2 Instance Connect opens a browser-based SSH session with a temporary key, so it still relies on SSH and needs port 22 open in the security group."
+              "explanation": "EC2 Instance Connect opens a browser-based SSH session with a temporary key, so it still relies on SSH and needs port 22 open in the security group."
             },
             {
               "i": 8,
@@ -859,7 +921,7 @@
                 "Attach an IAM role with the needed permissions to the instance"
               ],
               "correct": [3],
-              "explanation": "Correct. An IAM role attached to the instance provides credentials automatically, with no access keys stored on the instance."
+              "explanation": "An IAM role attached to the instance provides credentials automatically, with no access keys stored on the instance."
             },
             {
               "i": 9,
@@ -871,7 +933,7 @@
                 "Savings Plans"
               ],
               "correct": [1],
-              "explanation": "Correct. Dedicated Hosts give you an entire physical server, which supports bring-your-own-license software billed per socket, per core or per VM, and strong compliance needs."
+              "explanation": "Dedicated Hosts give you an entire physical server, which supports bring-your-own-license software billed per socket, per core or per VM, and strong compliance needs."
             },
             {
               "i": 10,
@@ -883,7 +945,7 @@
                 "Maintaining the compliance of AWS infrastructure"
               ],
               "correct": [2],
-              "explanation": "Correct. The customer owns what runs inside the instance: OS patches and updates, installed software, security group rules, IAM roles and data security."
+              "explanation": "The customer owns what runs inside the instance: OS patches and updates, installed software, security group rules, IAM roles and data security."
             }
           ]
         },
@@ -902,7 +964,7 @@
                 "Use an EC2 Instance Store as the root volume"
               ],
               "correct": [2],
-              "explanation": "Correct. By default, the root EBS volume has Delete on Termination enabled; disabling it preserves the root volume when the instance terminates."
+              "explanation": "By default, the root EBS volume has Delete on Termination enabled; disabling it preserves the root volume when the instance terminates."
             },
             {
               "i": 2,
@@ -914,7 +976,7 @@
                 "It is attached in read-only mode across the two zones"
               ],
               "correct": [0],
-              "explanation": "Correct. EBS volumes are bound to a specific Availability Zone. To move data to another AZ, create a snapshot and restore it there."
+              "explanation": "EBS volumes are bound to a specific Availability Zone. To move data to another AZ, create a snapshot and restore it there."
             },
             {
               "i": 3,
@@ -926,7 +988,7 @@
                 "EC2 Instance Store"
               ],
               "correct": [1],
-              "explanation": "Correct. EBS Snapshot Archive moves snapshots to an archive tier that is about 75% cheaper, with restores taking 24 to 72 hours."
+              "explanation": "EBS Snapshot Archive moves snapshots to an archive tier that is about 75% cheaper, with restores taking 24 to 72 hours."
             },
             {
               "i": 4,
@@ -938,7 +1000,7 @@
                 "Create a Recycle Bin retention rule for EBS snapshots"
               ],
               "correct": [3],
-              "explanation": "Correct. With a Recycle Bin retention rule, deleted snapshots (and AMIs) are kept for the retention period and can be recovered."
+              "explanation": "With a Recycle Bin retention rule, deleted snapshots (and AMIs) are kept for the retention period and can be recovered."
             },
             {
               "i": 5,
@@ -950,7 +1012,7 @@
                 "An EBS snapshot shared by AWS"
               ],
               "correct": [2],
-              "explanation": "Correct. AWS Marketplace AMIs are made (and often sold) by third parties, with their software already configured."
+              "explanation": "AWS Marketplace AMIs are made (and often sold) by third parties, with their software already configured."
             },
             {
               "i": 6,
@@ -962,7 +1024,7 @@
                 "Enable Delete on Termination on the root volume"
               ],
               "correct": [0],
-              "explanation": "Correct. A custom AMI packages the installed software, so instances launched from it boot and configure faster; User Data only needs to do final customization."
+              "explanation": "A custom AMI packages the installed software, so instances launched from it boot and configure faster; User Data only needs to do final customization."
             },
             {
               "i": 7,
@@ -974,7 +1036,7 @@
                 "EC2 User Data"
               ],
               "correct": [1],
-              "explanation": "Correct. EC2 Image Builder automates creating, maintaining, validating and testing AMIs, can run on a schedule and can distribute them to multiple Regions. The service is free; you pay for the underlying resources."
+              "explanation": "EC2 Image Builder automates creating, maintaining, validating and testing AMIs, can run on a schedule and can distribute them to multiple Regions. The service is free; you pay for the underlying resources."
             },
             {
               "i": 8,
@@ -986,7 +1048,7 @@
                 "EC2 Instance Store"
               ],
               "correct": [3],
-              "explanation": "Correct. EC2 Instance Store is a hardware disk attached to the physical server, with very high I/O. It is ephemeral (lost on stop or termination), which suits buffers, caches and scratch data."
+              "explanation": "EC2 Instance Store is a hardware disk attached to the physical server, with very high I/O. It is ephemeral (lost on stop or termination), which suits buffers, caches and scratch data."
             },
             {
               "i": 9,
@@ -998,7 +1060,7 @@
                 "EBS snapshots restored in each Availability Zone"
               ],
               "correct": [0],
-              "explanation": "Correct. Amazon EFS is a managed network file system that can be mounted by hundreds of Linux instances across multiple AZs, all seeing the same files."
+              "explanation": "Amazon EFS is a managed network file system that can be mounted by hundreds of Linux instances across multiple AZs, all seeing the same files."
             },
             {
               "i": 10,
@@ -1010,7 +1072,7 @@
                 "Ensuring AWS employees cannot access customer data"
               ],
               "correct": [2],
-              "explanation": "Correct. Customers are responsible for backups and snapshots, data encryption, the data they write, and understanding the risk of Instance Store."
+              "explanation": "Customers are responsible for backups and snapshots, data encryption, the data they write, and understanding the risk of Instance Store."
             },
             {
               "i": 11,
@@ -1022,7 +1084,7 @@
                 "EC2 Instance Store"
               ],
               "correct": [1],
-              "explanation": "Correct. FSx for Lustre is a fully managed, high-performance file system for high performance computing (HPC), such as ML, analytics, video processing and financial modeling, and can use Amazon S3 as a backend."
+              "explanation": "FSx for Lustre is a fully managed, high-performance file system for high performance computing (HPC), such as ML, analytics, video processing and financial modeling, and can use Amazon S3 as a backend."
             }
           ]
         },
@@ -1041,7 +1103,7 @@
                 "High availability"
               ],
               "correct": [1],
-              "explanation": "Correct. Elasticity means a scalable system automatically scales out and in based on load, so capacity matches demand and you pay only for what you use."
+              "explanation": "Elasticity means a scalable system automatically scales out and in based on load, so capacity matches demand and you pay only for what you use."
             },
             {
               "i": 2,
@@ -1053,7 +1115,7 @@
                 "Classic Load Balancer"
               ],
               "correct": [2],
-              "explanation": "Correct. The Gateway Load Balancer works at Layer 3 (GENEVE on IP packets) and routes traffic through virtual appliances such as firewalls and intrusion detection before it reaches the application."
+              "explanation": "The Gateway Load Balancer works at Layer 3 (GENEVE on IP packets) and routes traffic through virtual appliances such as firewalls and intrusion detection before it reaches the application."
             },
             {
               "i": 3,
@@ -1065,7 +1127,7 @@
                 "The load balancer's DNS name now points to the other instance"
               ],
               "correct": [0],
-              "explanation": "Correct. The load balancer runs health checks on its targets. Once the stopped instance fails them, traffic only goes to the healthy instance, hiding the failure from users."
+              "explanation": "The load balancer runs health checks on its targets. Once the stopped instance fails them, traffic only goes to the healthy instance, hiding the failure from users."
             },
             {
               "i": 4,
@@ -1077,7 +1139,7 @@
                 "An Auto Scaling group with a minimum size of 2"
               ],
               "correct": [3],
-              "explanation": "Correct. An Auto Scaling group scales out and in to match the load, keeps the number of instances between a minimum and a maximum, and registers new instances with the load balancer."
+              "explanation": "An Auto Scaling group scales out and in to match the load, keeps the number of instances between a minimum and a maximum, and registers new instances with the load balancer."
             },
             {
               "i": 5,
@@ -1089,7 +1151,7 @@
                 "Nothing, until a CloudWatch alarm triggers a scaling policy"
               ],
               "correct": [2],
-              "explanation": "Correct. The group detects that fewer instances are in service than the desired capacity and launches a replacement, which is registered in the load balancer's target group."
+              "explanation": "The group detects that fewer instances are in service than the desired capacity and launches a replacement, which is registered in the load balancer's target group."
             },
             {
               "i": 6,
@@ -1101,7 +1163,7 @@
                 "Simple or step scaling"
               ],
               "correct": [1],
-              "explanation": "Correct. Predictive scaling uses machine learning on past traffic to forecast the load and provisions the right number of EC2 instances in advance. It suits predictable time-based patterns."
+              "explanation": "Predictive scaling uses machine learning on past traffic to forecast the load and provisions the right number of EC2 instances in advance. It suits predictable time-based patterns."
             }
           ]
         },
@@ -1120,7 +1182,7 @@
                 "Objects larger than 5 GB cannot be stored in S3"
               ],
               "correct": [0],
-              "explanation": "Correct. S3 looks like a global service and the console lists buckets from all Regions, but each bucket is defined at the Region level."
+              "explanation": "S3 looks like a global service and the console lists buckets from all Regions, but each bucket is defined at the Region level."
             },
             {
               "i": 2,
@@ -1132,7 +1194,7 @@
                 "The object URL only works from inside the bucket's Region"
               ],
               "correct": [2],
-              "explanation": "Correct. The console generates a pre-signed URL signed with the user's credentials, so S3 allows it. The plain object URL is an anonymous request, which a private bucket denies."
+              "explanation": "The console generates a pre-signed URL signed with the user's credentials, so S3 allows it. The plain object URL is an anonymous request, which a private bucket denies."
             },
             {
               "i": 3,
@@ -1144,7 +1206,7 @@
                 "An IAM role attached to one of its EC2 instances"
               ],
               "correct": [1],
-              "explanation": "Correct. Bucket policies are resource-based JSON policies attached to the bucket, and they are how you grant cross-account access to S3."
+              "explanation": "Bucket policies are resource-based JSON policies attached to the bucket, and they are how you grant cross-account access to S3."
             },
             {
               "i": 4,
@@ -1156,7 +1218,7 @@
                 "Block Public Access is still enabled on the bucket"
               ],
               "correct": [3],
-              "explanation": "Correct. Block Public Access overrides bucket policies that would make the bucket public. It must be turned off before a public bucket policy can take effect."
+              "explanation": "Block Public Access overrides bucket policies that would make the bucket public. It must be turned off before a public bucket policy can take effect."
             },
             {
               "i": 5,
@@ -1168,7 +1230,7 @@
                 "A Java application that runs on an application server"
               ],
               "correct": [1],
-              "explanation": "Correct. S3 static website hosting serves static files such as HTML, CSS, client-side JavaScript and images from a website endpoint."
+              "explanation": "S3 static website hosting serves static files such as HTML, CSS, client-side JavaScript and images from a website endpoint."
             },
             {
               "i": 6,
@@ -1180,7 +1242,7 @@
                 "Enable Cross-Region Replication to another bucket"
               ],
               "correct": [0],
-              "explanation": "Correct. The website endpoint serves anonymous visitors, so the objects must be publicly readable, typically with a bucket policy allowing s3:GetObject to everyone (with Block Public Access turned off)."
+              "explanation": "The website endpoint serves anonymous visitors, so the objects must be publicly readable, typically with a bucket policy allowing s3:GetObject to everyone (with Block Public Access turned off)."
             },
             {
               "i": 7,
@@ -1192,7 +1254,7 @@
                 "S3 Versioning"
               ],
               "correct": [3],
-              "explanation": "Correct. Versioning keeps every version of an object key. A delete only adds a delete marker, and you can roll back to any previous version."
+              "explanation": "Versioning keeps every version of an object key. A delete only adds a delete marker, and you can roll back to any previous version."
             },
             {
               "i": 8,
@@ -1204,7 +1266,7 @@
                 "The delete is refused because versioning is enabled"
               ],
               "correct": [2],
-              "explanation": "Correct. With versioning, a simple delete puts a delete marker on top of the object's versions. Deleting that marker restores the previous version."
+              "explanation": "With versioning, a simple delete puts a delete marker on top of the object's versions. Deleting that marker restores the previous version."
             },
             {
               "i": 9,
@@ -1216,7 +1278,7 @@
                 "Static website hosting enabled on the destination bucket"
               ],
               "correct": [0],
-              "explanation": "Correct. Replication requires versioning on both buckets, plus IAM permissions that allow S3 to read from the source and write to the destination."
+              "explanation": "Replication requires versioning on both buckets, plus IAM permissions that allow S3 to read from the source and write to the destination."
             },
             {
               "i": 10,
@@ -1228,7 +1290,7 @@
                 "Only objects that are downloaded after the rule is created"
               ],
               "correct": [1],
-              "explanation": "Correct. Replication only applies to new uploads from the moment the rule is set. Existing objects must be copied separately with S3 Batch Replication (an S3 Batch Operations job)."
+              "explanation": "Replication only applies to new uploads from the moment the rule is set. Existing objects must be copied separately with S3 Batch Replication (an S3 Batch Operations job)."
             },
             {
               "i": 11,
@@ -1240,7 +1302,7 @@
                 "S3 Intelligent-Tiering"
               ],
               "correct": [3],
-              "explanation": "Correct. Intelligent-Tiering moves objects between access tiers based on usage, for a small monthly monitoring and auto-tiering fee, and has no retrieval charges."
+              "explanation": "Intelligent-Tiering moves objects between access tiers based on usage, for a small monthly monitoring and auto-tiering fee, and has no retrieval charges."
             },
             {
               "i": 12,
@@ -1252,7 +1314,7 @@
                 "S3 Versioning"
               ],
               "correct": [2],
-              "explanation": "Correct. Lifecycle rules transition objects to other storage classes after a number of days, and can also expire them."
+              "explanation": "Lifecycle rules transition objects to other storage classes after a number of days, and can also expire them."
             },
             {
               "i": 13,
@@ -1264,7 +1326,7 @@
                 "S3 Standard-Infrequent Access"
               ],
               "correct": [0],
-              "explanation": "Correct. S3 Express One Zone stores objects in a directory bucket in one AZ you choose, co-located with compute, with up to 10x the performance of S3 Standard."
+              "explanation": "S3 Express One Zone stores objects in a directory bucket in one AZ you choose, co-located with compute, with up to 10x the performance of S3 Standard."
             },
             {
               "i": 14,
@@ -1276,7 +1338,7 @@
                 "Use client-side encryption before uploading"
               ],
               "correct": [3],
-              "explanation": "Correct. With client-side encryption, the client encrypts the file before uploading it, so S3 only ever stores data the company already encrypted."
+              "explanation": "With client-side encryption, the client encrypts the file before uploading it, so S3 only ever stores data the company already encrypted."
             },
             {
               "i": 15,
@@ -1288,7 +1350,7 @@
                 "AWS Storage Gateway"
               ],
               "correct": [1],
-              "explanation": "Correct. IAM Access Analyzer for S3 evaluates bucket policies, ACLs and access point policies, and shows which buckets are public or shared with other AWS accounts."
+              "explanation": "IAM Access Analyzer for S3 evaluates bucket policies, ACLs and access point policies, and shows which buckets are public or shared with other AWS accounts."
             },
             {
               "i": 16,
@@ -1300,7 +1362,7 @@
                 "Validating the compliance of the S3 infrastructure"
               ],
               "correct": [2],
-              "explanation": "Correct. The customer configures S3 versioning, bucket policies, replication, logging, storage classes and the encryption of its data."
+              "explanation": "The customer configures S3 versioning, bucket policies, replication, logging, storage classes and the encryption of its data."
             },
             {
               "i": 17,
@@ -1312,7 +1374,7 @@
                 "EC2 instance store"
               ],
               "correct": [0],
-              "explanation": "Correct. Storage Gateway is a hybrid storage service that bridges on-premises data and cloud data in S3, for disaster recovery, backup and restore, or tiered storage."
+              "explanation": "Storage Gateway is a hybrid storage service that bridges on-premises data and cloud data in S3, for disaster recovery, backup and restore, or tiered storage."
             }
           ]
         },
@@ -1331,7 +1393,7 @@
                 "They can only scale vertically on a bigger server"
               ],
               "correct": [2],
-              "explanation": "Correct. NoSQL databases are built for a specific data model, have a flexible schema, and are designed to scale out by adding distributed servers."
+              "explanation": "NoSQL databases are built for a specific data model, have a flexible schema, and are designed to scale out by adding distributed servers."
             },
             {
               "i": 2,
@@ -1343,7 +1405,7 @@
                 "Amazon Redshift Serverless"
               ],
               "correct": [0],
-              "explanation": "Correct. Aurora Serverless automates database instantiation and scales with actual usage, supports MySQL and PostgreSQL, needs no capacity planning and is billed per second."
+              "explanation": "Aurora Serverless automates database instantiation and scales with actual usage, supports MySQL and PostgreSQL, needs no capacity planning and is billed per second."
             },
             {
               "i": 3,
@@ -1355,7 +1417,7 @@
                 "Take a snapshot and copy it to the other Region"
               ],
               "correct": [3],
-              "explanation": "Correct. An RDS snapshot can be copied to another Region and restored there into a new database, which is useful for disaster recovery."
+              "explanation": "An RDS snapshot can be copied to another Region and restored there into a new database, which is useful for disaster recovery."
             },
             {
               "i": 4,
@@ -1367,7 +1429,7 @@
                 "Amazon ElastiCache in front of the database"
               ],
               "correct": [1],
-              "explanation": "Correct. Multi-AZ keeps a passive failover database in another AZ. If the main database or its AZ has a problem, RDS fails over to it automatically."
+              "explanation": "Multi-AZ keeps a passive failover database in another AZ. If the main database or its AZ has a problem, RDS fails over to it automatically."
             },
             {
               "i": 5,
@@ -1379,7 +1441,7 @@
                 "Amazon Neptune"
               ],
               "correct": [0],
-              "explanation": "Correct. ElastiCache provides managed in-memory Redis or Memcached caches with high performance and low latency, which reduce the load on read-intensive databases."
+              "explanation": "ElastiCache provides managed in-memory Redis or Memcached caches with high performance and low latency, which reduce the load on read-intensive databases."
             },
             {
               "i": 6,
@@ -1391,7 +1453,7 @@
                 "Amazon RDS Read Replicas"
               ],
               "correct": [2],
-              "explanation": "Correct. DAX is a fully managed in-memory cache made for DynamoDB, with up to 10x better performance: from single-digit milliseconds to microseconds."
+              "explanation": "DAX is a fully managed in-memory cache made for DynamoDB, with up to 10x better performance: from single-digit milliseconds to microseconds."
             },
             {
               "i": 7,
@@ -1403,7 +1465,7 @@
                 "Every item must contain all the attributes of other items"
               ],
               "correct": [1],
-              "explanation": "Correct. DynamoDB is serverless: you create a table and write items without provisioning a database server or choosing an instance type."
+              "explanation": "DynamoDB is serverless: you create a table and write items without provisioning a database server or choosing an instance type."
             },
             {
               "i": 8,
@@ -1415,7 +1477,7 @@
                 "DynamoDB global tables"
               ],
               "correct": [3],
-              "explanation": "Correct. Global tables replicate a table in two directions across Regions. Users can read and write in any Region (active-active replication)."
+              "explanation": "Global tables replicate a table in two directions across Regions. Users can read and write in any Region (active-active replication)."
             },
             {
               "i": 9,
@@ -1427,7 +1489,7 @@
                 "Amazon ElastiCache"
               ],
               "correct": [0],
-              "explanation": "Correct. Redshift is a data warehouse for OLAP analytics, with columnar storage, a massively parallel query engine and a SQL interface that scales to petabytes."
+              "explanation": "Redshift is a data warehouse for OLAP analytics, with columnar storage, a massively parallel query engine and a SQL interface that scales to petabytes."
             },
             {
               "i": 10,
@@ -1439,7 +1501,7 @@
                 "Amazon EMR"
               ],
               "correct": [3],
-              "explanation": "Correct. Amazon EMR provisions and configures Hadoop clusters of EC2 instances that run tools such as Spark, HBase, Presto and Flink, with auto scaling and Spot integration."
+              "explanation": "Amazon EMR provisions and configures Hadoop clusters of EC2 instances that run tools such as Spark, HBase, Presto and Flink, with auto scaling and Spot integration."
             },
             {
               "i": 11,
@@ -1451,7 +1513,7 @@
                 "Amazon QuickSight"
               ],
               "correct": [2],
-              "explanation": "Correct. Athena is a serverless query service that analyzes files in S3 (CSV, JSON, ORC, Avro, Parquet) with SQL, billed per TB of data scanned."
+              "explanation": "Athena is a serverless query service that analyzes files in S3 (CSV, JSON, ORC, Avro, Parquet) with SQL, billed per TB of data scanned."
             },
             {
               "i": 12,
@@ -1463,7 +1525,7 @@
                 "Amazon CloudWatch"
               ],
               "correct": [1],
-              "explanation": "Correct. QuickSight is a serverless, machine learning-powered BI service for interactive dashboards, with per-session pricing and integrations with RDS, Aurora, Athena, Redshift and S3."
+              "explanation": "QuickSight is a serverless, machine learning-powered BI service for interactive dashboards, with per-session pricing and integrations with RDS, Aurora, Athena, Redshift and S3."
             },
             {
               "i": 13,
@@ -1475,7 +1537,7 @@
                 "Amazon Aurora"
               ],
               "correct": [0],
-              "explanation": "Correct. DocumentDB is a fully managed NoSQL document database compatible with MongoDB, with storage replicated across three AZs and growing automatically."
+              "explanation": "DocumentDB is a fully managed NoSQL document database compatible with MongoDB, with storage replicated across three AZs and growing automatically."
             },
             {
               "i": 14,
@@ -1487,7 +1549,7 @@
                 "Amazon Timestream"
               ],
               "correct": [2],
-              "explanation": "Correct. Neptune is a fully managed graph database for highly connected datasets such as social networks, knowledge graphs, fraud detection and recommendation engines."
+              "explanation": "Neptune is a fully managed graph database for highly connected datasets such as social networks, knowledge graphs, fraud detection and recommendation engines."
             },
             {
               "i": 15,
@@ -1499,7 +1561,7 @@
                 "Amazon Timestream"
               ],
               "correct": [3],
-              "explanation": "Correct. Timestream is a fully managed, fast, scalable and serverless time series database with built-in time series analytics."
+              "explanation": "Timestream is a fully managed, fast, scalable and serverless time series database with built-in time series analytics."
             },
             {
               "i": 16,
@@ -1511,7 +1573,7 @@
                 "Amazon DynamoDB"
               ],
               "correct": [1],
-              "explanation": "Correct. Amazon Managed Blockchain lets you join public blockchain networks or create your own private network, and supports the Hyperledger Fabric and Ethereum frameworks."
+              "explanation": "Amazon Managed Blockchain lets you join public blockchain networks or create your own private network, and supports the Hyperledger Fabric and Ethereum frameworks."
             },
             {
               "i": 17,
@@ -1523,7 +1585,7 @@
                 "AWS Glue"
               ],
               "correct": [3],
-              "explanation": "Correct. AWS Glue is a managed, fully serverless extract, transform and load (ETL) service that prepares and transforms data for analytics."
+              "explanation": "AWS Glue is a managed, fully serverless extract, transform and load (ETL) service that prepares and transforms data for analytics."
             },
             {
               "i": 18,
@@ -1535,7 +1597,7 @@
                 "Amazon EMR"
               ],
               "correct": [2],
-              "explanation": "Correct. DMS migrates databases quickly and securely while the source remains available, and supports heterogeneous migrations such as SQL Server to Aurora."
+              "explanation": "DMS migrates databases quickly and securely while the source remains available, and supports heterogeneous migrations such as SQL Server to Aurora."
             }
           ]
         },
@@ -1554,7 +1616,7 @@
                 "Containers share the host OS, so many can run on one server"
               ],
               "correct": [3],
-              "explanation": "Correct. Containers share the host's resources through the Docker daemon, which makes them lightweight, so many of them can run on one server and scale in seconds."
+              "explanation": "Containers share the host's resources through the Docker daemon, which makes them lightweight, so many of them can run on one server and scale in seconds."
             },
             {
               "i": 2,
@@ -1566,7 +1628,7 @@
                 "Amazon EC2 Auto Scaling"
               ],
               "correct": [0],
-              "explanation": "Correct. Fargate is a serverless way to run containers: you specify CPU and RAM for each container and AWS runs it, with no EC2 instances to manage."
+              "explanation": "Fargate is a serverless way to run containers: you specify CPU and RAM for each container and AWS runs it, with no EC2 instances to manage."
             },
             {
               "i": 3,
@@ -1578,7 +1640,7 @@
                 "AWS Batch"
               ],
               "correct": [2],
-              "explanation": "Correct. Amazon Elastic Kubernetes Service launches and manages Kubernetes clusters on AWS. Kubernetes is cloud-agnostic, so the same skills work on premises and in other clouds."
+              "explanation": "Amazon Elastic Kubernetes Service launches and manages Kubernetes clusters on AWS. Kubernetes is cloud-agnostic, so the same skills work on premises and in other clouds."
             },
             {
               "i": 4,
@@ -1590,7 +1652,7 @@
                 "AWS Lambda, Amazon DynamoDB, Amazon ECS with the EC2 launch type"
               ],
               "correct": [1],
-              "explanation": "Correct. With each of these you never provision, manage or see servers: you store objects, create tables or run containers, and AWS handles the servers behind the scenes."
+              "explanation": "With each of these you never provision, manage or see servers: you store objects, create tables or run containers, and AWS handles the servers behind the scenes."
             },
             {
               "i": 5,
@@ -1602,7 +1664,7 @@
                 "Per EC2 instance that AWS provisions to run your functions"
               ],
               "correct": [1],
-              "explanation": "Correct. Lambda charges per call and per duration (GB-seconds). The free tier includes 1 million requests and 400,000 GB-seconds of compute each month."
+              "explanation": "Lambda charges per call and per duration (GB-seconds). The free tier includes 1 million requests and 400,000 GB-seconds of compute each month."
             },
             {
               "i": 6,
@@ -1614,7 +1676,7 @@
                 "Add S3 read permissions to the function's execution role"
               ],
               "correct": [3],
-              "explanation": "Correct. Like an EC2 instance role, the Lambda execution role is an IAM role that gives the function its permissions. The basic role only allows writing to CloudWatch Logs."
+              "explanation": "Like an EC2 instance role, the Lambda execution role is an IAM role that gives the function its permissions. The basic role only allows writing to CloudWatch Logs."
             },
             {
               "i": 7,
@@ -1626,7 +1688,7 @@
                 "Amazon EventBridge"
               ],
               "correct": [0],
-              "explanation": "Correct. API Gateway is a fully managed, serverless service to create, publish, maintain, monitor and secure APIs. It proxies requests to Lambda and supports authentication, API keys and throttling."
+              "explanation": "API Gateway is a fully managed, serverless service to create, publish, maintain, monitor and secure APIs. It proxies requests to Lambda and supports authentication, API keys and throttling."
             },
             {
               "i": 8,
@@ -1638,7 +1700,7 @@
                 "Amazon API Gateway"
               ],
               "correct": [2],
-              "explanation": "Correct. AWS Batch runs batch jobs defined as Docker images, has no time limit, and dynamically launches EC2 or Spot instances to match the jobs in the queue."
+              "explanation": "AWS Batch runs batch jobs defined as Docker images, has no time limit, and dynamically launches EC2 or Spot instances to match the jobs in the queue."
             },
             {
               "i": 9,
@@ -1650,7 +1712,7 @@
                 "Amazon Lightsail"
               ],
               "correct": [3],
-              "explanation": "Correct. Lightsail bundles virtual servers, storage, databases and networking with low, predictable pricing and templates such as WordPress, for people with little cloud experience."
+              "explanation": "Lightsail bundles virtual servers, storage, databases and networking with low, predictable pricing and templates such as WordPress, for people with little cloud experience."
             },
             {
               "i": 10,
@@ -1662,7 +1724,7 @@
                 "Its databases are RDS instances managed in the RDS console"
               ],
               "correct": [0],
-              "explanation": "Correct. Lightsail shows a few instance plans with a clear monthly price and lets you start from blueprints, such as WordPress, while hiding most infrastructure details."
+              "explanation": "Lightsail shows a few instance plans with a clear monthly price and lets you start from blueprints, such as WordPress, while hiding most infrastructure details."
             }
           ]
         },
@@ -1681,7 +1743,7 @@
                 "AWS CodeDeploy"
               ],
               "correct": [1],
-              "explanation": "Correct. CloudFormation is infrastructure as code: a template declares the resources, and the same template can be deployed repeatedly across Regions and accounts."
+              "explanation": "CloudFormation is infrastructure as code: a template declares the resources, and the same template can be deployed repeatedly across Regions and accounts."
             },
             {
               "i": 2,
@@ -1693,7 +1755,7 @@
                 "An AWS Infrastructure Composer diagram"
               ],
               "correct": [2],
-              "explanation": "Correct. A change set previews the impact of an update, including which resources are added, modified, or replaced (deleted and recreated)."
+              "explanation": "A change set previews the impact of an update, including which resources are added, modified, or replaced (deleted and recreated)."
             },
             {
               "i": 3,
@@ -1705,7 +1767,7 @@
                 "It turns infrastructure defined in languages such as Python or TypeScript into a CloudFormation template."
               ],
               "correct": [3],
-              "explanation": "Correct. With the CDK you write infrastructure in a familiar language (JavaScript/TypeScript, Python, Java, .NET), and the CDK CLI compiles it into a CloudFormation template."
+              "explanation": "With the CDK you write infrastructure in a familiar language (JavaScript/TypeScript, Python, Java, .NET), and the CDK CLI compiles it into a CloudFormation template."
             },
             {
               "i": 4,
@@ -1717,7 +1779,7 @@
                 "AWS CodeDeploy"
               ],
               "correct": [0],
-              "explanation": "Correct. Elastic Beanstalk is a Platform as a Service (PaaS): it handles the instances, OS, capacity, load balancing and health monitoring, and the developer is responsible only for the code."
+              "explanation": "Elastic Beanstalk is a Platform as a Service (PaaS): it handles the instances, OS, capacity, load balancing and health monitoring, and the developer is responsible only for the code."
             },
             {
               "i": 5,
@@ -1729,7 +1791,7 @@
                 "High availability preset"
               ],
               "correct": [1],
-              "explanation": "Correct. A worker environment is meant for processing tasks off a queue, the non-web workload model that Beanstalk supports."
+              "explanation": "A worker environment is meant for processing tasks off a queue, the non-web workload model that Beanstalk supports."
             },
             {
               "i": 6,
@@ -1741,7 +1803,7 @@
                 "AWS CodePipeline"
               ],
               "correct": [2],
-              "explanation": "Correct. CodeDeploy is a hybrid service: it deploys application upgrades onto EC2 instances and on-premises servers, which must be provisioned ahead of time and run the CodeDeploy agent."
+              "explanation": "CodeDeploy is a hybrid service: it deploys application upgrades onto EC2 instances and on-premises servers, which must be provisioned ahead of time and run the CodeDeploy agent."
             },
             {
               "i": 7,
@@ -1753,7 +1815,7 @@
                 "AWS CodeCommit"
               ],
               "correct": [3],
-              "explanation": "Correct. CodeCommit is AWS's source-control service that hosts private Git-based repositories, AWS's alternative to GitHub."
+              "explanation": "CodeCommit is AWS's source-control service that hosts private Git-based repositories, AWS's alternative to GitHub."
             },
             {
               "i": 8,
@@ -1765,7 +1827,7 @@
                 "AWS CodeArtifact"
               ],
               "correct": [0],
-              "explanation": "Correct. CodeBuild is fully managed and serverless: it compiles code, runs tests and produces packages, with pay-as-you-go pricing for build time."
+              "explanation": "CodeBuild is fully managed and serverless: it compiles code, runs tests and produces packages, with pay-as-you-go pricing for build time."
             },
             {
               "i": 9,
@@ -1777,7 +1839,7 @@
                 "AWS CloudFormation"
               ],
               "correct": [1],
-              "explanation": "Correct. CodePipeline is the orchestration layer for CI/CD: it chains stages such as CodeCommit, CodeBuild, CodeDeploy and Elastic Beanstalk into one automated pipeline."
+              "explanation": "CodePipeline is the orchestration layer for CI/CD: it chains stages such as CodeCommit, CodeBuild, CodeDeploy and Elastic Beanstalk into one automated pipeline."
             },
             {
               "i": 10,
@@ -1789,7 +1851,7 @@
                 "AWS Systems Manager Parameter Store"
               ],
               "correct": [2],
-              "explanation": "Correct. CodeArtifact is a managed artifact repository: tools such as Maven, Gradle, npm, yarn, pip and NuGet store and retrieve code dependencies in it."
+              "explanation": "CodeArtifact is a managed artifact repository: tools such as Maven, Gradle, npm, yarn, pip and NuGet store and retrieve code dependencies in it."
             },
             {
               "i": 11,
@@ -1801,7 +1863,7 @@
                 "AWS Systems Manager"
               ],
               "correct": [3],
-              "explanation": "Correct. Systems Manager is a hybrid service: with the SSM agent installed, it can patch, configure and run commands across EC2 instances and on-premises servers at scale."
+              "explanation": "Systems Manager is a hybrid service: with the SSM agent installed, it can patch, configure and run commands across EC2 instances and on-premises servers at scale."
             },
             {
               "i": 12,
@@ -1813,7 +1875,7 @@
                 "An SSH client with an EC2 key pair"
               ],
               "correct": [0],
-              "explanation": "Correct. Session Manager opens a secure shell through the SSM agent and an IAM role on the instance, with no inbound port, SSH keys or bastion host needed. Session activity can be logged to S3 or CloudWatch Logs."
+              "explanation": "Session Manager opens a secure shell through the SSM agent and an IAM role on the instance, with no inbound port, SSH keys or bastion host needed. Session activity can be logged to S3 or CloudWatch Logs."
             },
             {
               "i": 13,
@@ -1825,7 +1887,7 @@
                 "Amazon EC2 user data"
               ],
               "correct": [2],
-              "explanation": "Correct. Parameter Store securely stores configuration and secrets, with IAM access control, version tracking, and optional KMS encryption with the SecureString type."
+              "explanation": "Parameter Store securely stores configuration and secrets, with IAM access control, version tracking, and optional KMS encryption with the SecureString type."
             }
           ]
         },
@@ -1844,7 +1906,7 @@
                 "Move the application to larger EC2 instance types"
               ],
               "correct": [2],
-              "explanation": "Correct. A global application deployed in multiple Regions supports a disaster recovery plan: if one Region fails, traffic fails over to another Region."
+              "explanation": "A global application deployed in multiple Regions supports a disaster recovery plan: if one Region fails, traffic fails over to another Region."
             },
             {
               "i": 2,
@@ -1856,7 +1918,7 @@
                 "Failover routing policy"
               ],
               "correct": [1],
-              "explanation": "Correct. Weighted routing assigns a weight to each record, so Route 53 sends each resource the share of traffic you specify (for example 90/10)."
+              "explanation": "Weighted routing assigns a weight to each record, so Route 53 sends each resource the share of traffic you specify (for example 90/10)."
             },
             {
               "i": 3,
@@ -1868,7 +1930,7 @@
                 "Latency routing policy"
               ],
               "correct": [3],
-              "explanation": "Correct. Latency routing uses a record per Region and sends each user to the resource with the lowest latency for them. A user in Europe gets Ireland, a user in the US gets Oregon."
+              "explanation": "Latency routing uses a record per Region and sends each user to the resource with the lowest latency for them. A user in Europe gets Ireland, a user in the US gets Oregon."
             },
             {
               "i": 4,
@@ -1880,7 +1942,7 @@
                 "AWS Global Accelerator"
               ],
               "correct": [0],
-              "explanation": "Correct. CloudFront is a CDN: it caches static content at hundreds of edge locations worldwide, so users are served from nearby with lower latency."
+              "explanation": "CloudFront is a CDN: it caches static content at hundreds of edge locations worldwide, so users are served from nearby with lower latency."
             },
             {
               "i": 5,
@@ -1892,7 +1954,7 @@
                 "Enable S3 static website hosting and use the website endpoint as the origin"
               ],
               "correct": [1],
-              "explanation": "Correct. With Origin Access Control, the S3 bucket policy allows only the CloudFront distribution, so the objects stay private and are reached through CloudFront."
+              "explanation": "With Origin Access Control, the S3 bucket policy allows only the CloudFront distribution, so the objects stay private and are reached through CloudFront."
             },
             {
               "i": 6,
@@ -1904,7 +1966,7 @@
                 "Amazon S3 Intelligent-Tiering"
               ],
               "correct": [2],
-              "explanation": "Correct. S3 Transfer Acceleration sends the file to a nearby edge location, which forwards it to the target bucket over the fast, private AWS network."
+              "explanation": "S3 Transfer Acceleration sends the file to a nearby edge location, which forwards it to the target bucket over the fast, private AWS network."
             },
             {
               "i": 7,
@@ -1916,7 +1978,7 @@
                 "Amazon S3 Transfer Acceleration"
               ],
               "correct": [0],
-              "explanation": "Correct. Global Accelerator provides two static Anycast IP addresses and sends TCP or UDP traffic from the nearest edge location over the AWS network, with no caching."
+              "explanation": "Global Accelerator provides two static Anycast IP addresses and sends TCP or UDP traffic from the nearest edge location over the AWS network, with no caching."
             },
             {
               "i": 8,
@@ -1928,7 +1990,7 @@
                 "AWS Outposts"
               ],
               "correct": [3],
-              "explanation": "Correct. Outposts are server racks that AWS installs and manages in your data center. They run AWS services locally with the same APIs and tools, which helps with data residency and local processing."
+              "explanation": "Outposts are server racks that AWS installs and manages in your data center. They run AWS services locally with the same APIs and tools, which helps with data residency and local processing."
             },
             {
               "i": 9,
@@ -1940,7 +2002,7 @@
                 "Amazon CloudFront"
               ],
               "correct": [1],
-              "explanation": "Correct. Wavelength Zones are AWS infrastructure inside telecom providers' data centers at the edge of 5G networks, so mobile traffic reaches the application with ultra-low latency."
+              "explanation": "Wavelength Zones are AWS infrastructure inside telecom providers' data centers at the edge of 5G networks, so mobile traffic reaches the application with ultra-low latency."
             },
             {
               "i": 10,
@@ -1952,7 +2014,7 @@
                 "An additional Availability Zone in a different Region"
               ],
               "correct": [0],
-              "explanation": "Correct. A Local Zone extends an AWS Region to a metro area such as Boston. You create a subnet there and run EC2 and other selected services close to your users."
+              "explanation": "A Local Zone extends an AWS Region to a metro area such as Boston. You create a subnet there and run EC2 and other selected services close to your users."
             },
             {
               "i": 11,
@@ -1964,7 +2026,7 @@
                 "Single Region, single Availability Zone"
               ],
               "correct": [2],
-              "explanation": "Correct. In an active-active setup every Region accepts reads and writes, which lowers both read and write latency globally, at the cost of higher complexity (for example DynamoDB Global Tables)."
+              "explanation": "In an active-active setup every Region accepts reads and writes, which lowers both read and write latency globally, at the cost of higher complexity (for example DynamoDB Global Tables)."
             }
           ]
         },
@@ -1983,7 +2045,7 @@
                 "Put Amazon CloudFront in front of the encoding service"
               ],
               "correct": [2],
-              "explanation": "Correct. A queue decouples the services asynchronously: requests wait safely in the queue and the encoding service scales independently to process them."
+              "explanation": "A queue decouples the services asynchronously: requests wait safely in the queue and the encoding service scales independently to process them."
             },
             {
               "i": 2,
@@ -1995,7 +2057,7 @@
                 "Amazon Data Firehose"
               ],
               "correct": [1],
-              "explanation": "Correct. SQS FIFO (First In, First Out) queues keep the order of messages, so the consumer reads 1, 2, 3, 4 in the order they were sent."
+              "explanation": "SQS FIFO (First In, First Out) queues keep the order of messages, so the consumer reads 1, 2, 3, 4 in the order they were sent."
             },
             {
               "i": 3,
@@ -2007,7 +2069,7 @@
                 "Move the message to a FIFO queue"
               ],
               "correct": [0],
-              "explanation": "Correct. After processing, the consumer deletes the message from the queue. Until then, the message stays in the queue and can be received again."
+              "explanation": "After processing, the consumer deletes the message from the queue. Until then, the message stays in the queue and can be received again."
             },
             {
               "i": 4,
@@ -2019,7 +2081,7 @@
                 "Amazon Kinesis Data Streams"
               ],
               "correct": [3],
-              "explanation": "Correct. Kinesis Data Streams collects, processes and analyzes real-time streaming data at any scale. Amazon Data Firehose can then load it into destinations such as S3 or Redshift."
+              "explanation": "Kinesis Data Streams collects, processes and analyzes real-time streaming data at any scale. Amazon Data Firehose can then load it into destinations such as S3 or Redshift."
             },
             {
               "i": 5,
@@ -2031,7 +2093,7 @@
                 "Amazon SQS FIFO queue"
               ],
               "correct": [0],
-              "explanation": "Correct. With SNS pub/sub, the publisher sends one message to a topic and every subscriber (email, Lambda, SQS, HTTP/S and more) receives all messages."
+              "explanation": "With SNS pub/sub, the publisher sends one message to a topic and every subscriber (email, Lambda, SQS, HTTP/S and more) receives all messages."
             },
             {
               "i": 6,
@@ -2043,7 +2105,7 @@
                 "The topic must be converted to a FIFO topic"
               ],
               "correct": [1],
-              "explanation": "Correct. An email subscription stays pending until the recipient clicks the confirmation link that AWS sends. After that, the address receives every message published to the topic."
+              "explanation": "An email subscription stays pending until the recipient clicks the confirmation link that AWS sends. After that, the address receives every message published to the topic."
             },
             {
               "i": 7,
@@ -2055,7 +2117,7 @@
                 "Amazon Kinesis Data Streams"
               ],
               "correct": [2],
-              "explanation": "Correct. Amazon MQ is a managed message broker for RabbitMQ and ActiveMQ that supports open protocols such as MQTT, AMQP and STOMP, so the application can move with minimal changes."
+              "explanation": "Amazon MQ is a managed message broker for RabbitMQ and ActiveMQ that supports open protocols such as MQTT, AMQP and STOMP, so the application can move with minimal changes."
             }
           ]
         },
@@ -2074,7 +2136,7 @@
                 "Turn on AWS CloudTrail for the instances"
               ],
               "correct": [1],
-              "explanation": "Correct. RAM is not a default EC2 metric in CloudWatch. When a metric you need is not provided, you can push your own custom metrics to CloudWatch."
+              "explanation": "RAM is not a default EC2 metric in CloudWatch. When a metric you need is not provided, you can push your own custom metrics to CloudWatch."
             },
             {
               "i": 2,
@@ -2086,7 +2148,7 @@
                 "The account must first be part of AWS Organizations"
               ],
               "correct": [0],
-              "explanation": "Correct. The CloudWatch billing metric (estimated charges for the whole account) is only available in us-east-1 (N. Virginia), so billing alarms are created there."
+              "explanation": "The CloudWatch billing metric (estimated charges for the whole account) is only available in us-east-1 (N. Virginia), so billing alarms are created there."
             },
             {
               "i": 3,
@@ -2098,7 +2160,7 @@
                 "Enable detailed monitoring on the EC2 instances"
               ],
               "correct": [2],
-              "explanation": "Correct. The CloudWatch Logs agent pushes log files to CloudWatch Logs. The instance needs an IAM role with the right permissions, and the agent also works on on-premises servers."
+              "explanation": "The CloudWatch Logs agent pushes log files to CloudWatch Logs. The instance needs an IAM role with the right permissions, and the agent also works on on-premises servers."
             },
             {
               "i": 4,
@@ -2110,7 +2172,7 @@
                 "The function's log group in Amazon CloudWatch Logs"
               ],
               "correct": [3],
-              "explanation": "Correct. Each Lambda run writes its log lines, including exceptions, to a log stream in the function's CloudWatch Logs log group, which is where you troubleshoot errors."
+              "explanation": "Each Lambda run writes its log lines, including exceptions, to a log stream in the function's CloudWatch Logs log group, which is where you troubleshoot errors."
             },
             {
               "i": 5,
@@ -2122,7 +2184,7 @@
                 "AWS CloudTrail"
               ],
               "correct": [1],
-              "explanation": "Correct. Amazon EventBridge (formerly CloudWatch Events) can trigger targets such as Lambda on a schedule, which is a serverless cron job. It can also react to events in your account."
+              "explanation": "Amazon EventBridge (formerly CloudWatch Events) can trigger targets such as Lambda on a schedule, which is a serverless cron job. It can also react to events in your account."
             },
             {
               "i": 6,
@@ -2134,7 +2196,7 @@
                 "The Your account view of the AWS Health Dashboard"
               ],
               "correct": [0],
-              "explanation": "Correct. An EventBridge rule with an event pattern for the console sign-in event (delivered through CloudTrail) can target an SNS topic with an email subscription, so an email is sent for each sign-in."
+              "explanation": "An EventBridge rule with an event pattern for the console sign-in event (delivered through CloudTrail) can target an SNS topic with an email subscription, so an email is sent for each sign-in."
             },
             {
               "i": 7,
@@ -2146,7 +2208,7 @@
                 "AWS Health Dashboard"
               ],
               "correct": [2],
-              "explanation": "Correct. CloudTrail is enabled by default and records the history of API calls from the console, SDK, CLI and AWS services, including who made them and when. If a resource is deleted, check CloudTrail first."
+              "explanation": "CloudTrail is enabled by default and records the history of API calls from the console, SDK, CLI and AWS services, including who made them and when. If a resource is deleted, check CloudTrail first."
             },
             {
               "i": 8,
@@ -2158,7 +2220,7 @@
                 "Create a CloudTrail trail that delivers to an Amazon S3 bucket"
               ],
               "correct": [3],
-              "explanation": "Correct. The console event history covers only 90 days. A trail sends events to Amazon S3 (or CloudWatch Logs) for long-term retention and audit."
+              "explanation": "The console event history covers only 90 days. A trail sends events to Amazon S3 (or CloudWatch Logs) for long-term retention and audit."
             },
             {
               "i": 9,
@@ -2170,7 +2232,7 @@
                 "Amazon EventBridge"
               ],
               "correct": [1],
-              "explanation": "Correct. X-Ray provides distributed tracing and a visual service graph, so you can follow a request across microservices, pinpoint errors and bottlenecks, and see which users are affected."
+              "explanation": "X-Ray provides distributed tracing and a visual service graph, so you can follow a request across microservices, pinpoint errors and bottlenecks, and see which users are affected."
             },
             {
               "i": 10,
@@ -2182,7 +2244,7 @@
                 "AWS CloudTrail"
               ],
               "correct": [2],
-              "explanation": "Correct. The account view of the AWS Health Dashboard (formerly the Personal Health Dashboard) gives alerts, remediation guidance and scheduled maintenance notices for events that affect your resources."
+              "explanation": "The account view of the AWS Health Dashboard (formerly the Personal Health Dashboard) gives alerts, remediation guidance and scheduled maintenance notices for events that affect your resources."
             },
             {
               "i": 11,
@@ -2194,7 +2256,7 @@
                 "The Amazon EC2 metrics in Amazon CloudWatch"
               ],
               "correct": [0],
-              "explanation": "Correct. Service History shows the health of every AWS service by Region and by day, as general information for all customers."
+              "explanation": "Service History shows the health of every AWS service by Region and by day, as general information for all customers."
             }
           ]
         },
@@ -2213,7 +2275,7 @@
                 "A private IPv4 address"
               ],
               "correct": [2],
-              "explanation": "Correct. IPv6 addresses are free on AWS and all of them are public, so they can be reached from the internet at no IP address cost."
+              "explanation": "IPv6 addresses are free on AWS and all of them are public, so they can be reached from the internet at no IP address cost."
             },
             {
               "i": 2,
@@ -2225,7 +2287,7 @@
                 "A VPC peering connection"
               ],
               "correct": [1],
-              "explanation": "Correct. A NAT gateway, placed in a public subnet, lets instances in private subnets reach the internet while remaining private, and it is managed by AWS."
+              "explanation": "A NAT gateway, placed in a public subnet, lets instances in private subnets reach the internet while remaining private, and it is managed by AWS."
             },
             {
               "i": 3,
@@ -2237,7 +2299,7 @@
                 "Their route table sends non-local traffic to an internet gateway"
               ],
               "correct": [3],
-              "explanation": "Correct. A subnet is public when its route table has a route to an internet gateway attached to the VPC. Traffic for the VPC CIDR stays local, and everything else goes to the internet gateway."
+              "explanation": "A subnet is public when its route table has a route to an internet gateway attached to the VPC. Traffic for the VPC CIDR stays local, and everything else goes to the internet gateway."
             },
             {
               "i": 4,
@@ -2249,7 +2311,7 @@
                 "VPC Flow Logs on the subnet"
               ],
               "correct": [0],
-              "explanation": "Correct. A network ACL is a firewall at the subnet level that supports both ALLOW and DENY rules based on IP addresses."
+              "explanation": "A network ACL is a firewall at the subnet level that supports both ALLOW and DENY rules based on IP addresses."
             },
             {
               "i": 5,
@@ -2261,7 +2323,7 @@
                 "Attach an internet gateway to VPC A to relay the traffic"
               ],
               "correct": [2],
-              "explanation": "Correct. VPC peering is not transitive, so a peering connection must be created for each pair of VPCs that need to communicate, as long as their CIDR ranges do not overlap."
+              "explanation": "VPC peering is not transitive, so a peering connection must be created for each pair of VPCs that need to communicate, as long as their CIDR ranges do not overlap."
             },
             {
               "i": 6,
@@ -2273,7 +2335,7 @@
                 "A Site-to-Site VPN connection"
               ],
               "correct": [1],
-              "explanation": "Correct. A gateway endpoint lets resources in a VPC reach Amazon S3 or Amazon DynamoDB over the private AWS network. Most other services use an interface endpoint."
+              "explanation": "A gateway endpoint lets resources in a VPC reach Amazon S3 or Amazon DynamoDB over the private AWS network. Most other services use an interface endpoint."
             },
             {
               "i": 7,
@@ -2285,7 +2347,7 @@
                 "AWS PrivateLink"
               ],
               "correct": [3],
-              "explanation": "Correct. PrivateLink is the most secure and scalable way to expose a service to thousands of VPCs. The vendor uses a Network Load Balancer, and each customer connects through an ENI in its own VPC."
+              "explanation": "PrivateLink is the most secure and scalable way to expose a service to thousands of VPCs. The vendor uses a Network Load Balancer, and each customer connects through an ENI in its own VPC."
             },
             {
               "i": 8,
@@ -2297,7 +2359,7 @@
                 "AWS Client VPN"
               ],
               "correct": [0],
-              "explanation": "Correct. A Site-to-Site VPN is encrypted, goes over the public internet and can be set up quickly. It needs a customer gateway on-premises and a virtual private gateway on AWS."
+              "explanation": "A Site-to-Site VPN is encrypted, goes over the public internet and can be set up quickly. It needs a customer gateway on-premises and a virtual private gateway on AWS."
             },
             {
               "i": 9,
@@ -2309,7 +2371,7 @@
                 "VPC peering"
               ],
               "correct": [2],
-              "explanation": "Correct. AWS Client VPN uses OpenVPN from a computer, over the internet, into the VPC so the user can reach instances by their private IPs."
+              "explanation": "AWS Client VPN uses OpenVPN from a computer, over the internet, into the VPC so the user can reach instances by their private IPs."
             },
             {
               "i": 10,
@@ -2321,7 +2383,7 @@
                 "A virtual private gateway"
               ],
               "correct": [1],
-              "explanation": "Correct. Transit Gateway provides transitive, hub-and-spoke connectivity between thousands of VPCs and on-premises networks through VPN and Direct Connect gateways."
+              "explanation": "Transit Gateway provides transitive, hub-and-spoke connectivity between thousands of VPCs and on-premises networks through VPN and Direct Connect gateways."
             }
           ]
         },
@@ -2340,7 +2402,7 @@
                 "Maintaining the physical disks that store the data"
               ],
               "correct": [1],
-              "explanation": "Correct. The customer is responsible for security in the cloud, which for RDS includes security group rules, database users and permissions, public access and enabling encryption."
+              "explanation": "The customer is responsible for security in the cloud, which for RDS includes security group rules, database users and permissions, public access and enabling encryption."
             },
             {
               "i": 2,
@@ -2352,7 +2414,7 @@
                 "Amazon CloudFront"
               ],
               "correct": [2],
-              "explanation": "Correct. Shield Advanced is an optional paid service that adds protection against more sophisticated attacks, 24/7 access to the AWS DDoS response team and protection against fees from DDoS usage spikes."
+              "explanation": "Shield Advanced is an optional paid service that adds protection against more sophisticated attacks, 24/7 access to the AWS DDoS response team and protection against fees from DDoS usage spikes."
             },
             {
               "i": 3,
@@ -2364,7 +2426,7 @@
                 "Security groups"
               ],
               "correct": [0],
-              "explanation": "Correct. AWS Network Firewall protects a whole VPC from layer 3 to layer 7, inspecting traffic in any direction, including VPC to VPC, internet, Direct Connect and Site-to-Site VPN."
+              "explanation": "AWS Network Firewall protects a whole VPC from layer 3 to layer 7, inspecting traffic in any direction, including VPC to VPC, internet, Direct Connect and Site-to-Site VPN."
             },
             {
               "i": 4,
@@ -2376,7 +2438,7 @@
                 "AWS Firewall Manager"
               ],
               "correct": [3],
-              "explanation": "Correct. Firewall Manager manages security rules, such as security groups, WAF rules, Shield Advanced and Network Firewall, across all current and future accounts of an organization."
+              "explanation": "Firewall Manager manages security rules, such as security groups, WAF rules, Shield Advanced and Network Firewall, across all current and future accounts of an organization."
             },
             {
               "i": 5,
@@ -2388,7 +2450,7 @@
                 "Testing its own AWS Lambda functions for security flaws"
               ],
               "correct": [1],
-              "explanation": "Correct. DNS zone walking via Route 53 hosted zones is prohibited, as are DoS or DDoS attacks (real or simulated), port flooding, protocol flooding and request flooding."
+              "explanation": "DNS zone walking via Route 53 hosted zones is prohibited, as are DoS or DDoS attacks (real or simulated), port flooding, protocol flooding and request flooding."
             },
             {
               "i": 6,
@@ -2400,7 +2462,7 @@
                 "AWS Certificate Manager"
               ],
               "correct": [2],
-              "explanation": "Correct. CloudHSM provisions a dedicated hardware security module. AWS manages the hardware, and the customer manages its own encryption keys."
+              "explanation": "CloudHSM provisions a dedicated hardware security module. AWS manages the hardware, and the customer manages its own encryption keys."
             },
             {
               "i": 7,
@@ -2412,7 +2474,7 @@
                 "A CloudHSM key in a custom key store"
               ],
               "correct": [0],
-              "explanation": "Correct. Keys named aws/service, such as aws/ebs or aws/s3, are AWS managed keys, created and managed on the customer's behalf for use by that service."
+              "explanation": "Keys named aws/service, such as aws/ebs or aws/s3, are AWS managed keys, created and managed on the customer's behalf for use by that service."
             },
             {
               "i": 8,
@@ -2424,7 +2486,7 @@
                 "AWS Certificate Manager (ACM)"
               ],
               "correct": [3],
-              "explanation": "Correct. ACM provisions, manages and deploys SSL/TLS certificates for in-flight encryption, is free for public certificates, renews them automatically and integrates with ELB, CloudFront and API Gateway."
+              "explanation": "ACM provisions, manages and deploys SSL/TLS certificates for in-flight encryption, is free for public certificates, renews them automatically and integrates with ELB, CloudFront and API Gateway."
             },
             {
               "i": 9,
@@ -2436,7 +2498,7 @@
                 "AWS CloudHSM"
               ],
               "correct": [0],
-              "explanation": "Correct. Secrets Manager stores secrets encrypted with KMS, can force rotation every X days using Lambda and integrates with Amazon RDS."
+              "explanation": "Secrets Manager stores secrets encrypted with KMS, can force rotation every X days using Lambda and integrates with Amazon RDS."
             },
             {
               "i": 10,
@@ -2448,7 +2510,7 @@
                 "AWS Trusted Advisor"
               ],
               "correct": [1],
-              "explanation": "Correct. AWS Artifact is a portal with on-demand access to AWS compliance reports from third-party auditors (ISO, PCI, SOC) and AWS agreements such as the BAA."
+              "explanation": "AWS Artifact is a portal with on-demand access to AWS compliance reports from third-party auditors (ISO, PCI, SOC) and AWS agreements such as the BAA."
             },
             {
               "i": 11,
@@ -2460,7 +2522,7 @@
                 "AWS Config"
               ],
               "correct": [2],
-              "explanation": "Correct. GuardDuty is an intelligent threat detection service that uses machine learning, anomaly detection and third-party data on CloudTrail, VPC Flow Logs and DNS logs, and has a dedicated finding for cryptocurrency attacks."
+              "explanation": "GuardDuty is an intelligent threat detection service that uses machine learning, anomaly detection and third-party data on CloudTrail, VPC Flow Logs and DNS logs, and has a dedicated finding for cryptocurrency attacks."
             },
             {
               "i": 12,
@@ -2472,7 +2534,7 @@
                 "Amazon Macie"
               ],
               "correct": [1],
-              "explanation": "Correct. Amazon Inspector runs automated security assessments on EC2 instances, ECR container images and Lambda functions against a CVE database, with a risk score for each finding."
+              "explanation": "Amazon Inspector runs automated security assessments on EC2 instances, ECR container images and Lambda functions against a CVE database, with a risk score for each finding."
             },
             {
               "i": 13,
@@ -2484,7 +2546,7 @@
                 "Amazon GuardDuty"
               ],
               "correct": [0],
-              "explanation": "Correct. AWS Config records resource configurations and their changes over time, and Config rules such as restricted-ssh evaluate compliance."
+              "explanation": "AWS Config records resource configurations and their changes over time, and Config rules such as restricted-ssh evaluate compliance."
             },
             {
               "i": 14,
@@ -2496,7 +2558,7 @@
                 "Amazon Macie"
               ],
               "correct": [3],
-              "explanation": "Correct. Macie uses machine learning and pattern matching to discover and protect sensitive data, such as PII, in Amazon S3."
+              "explanation": "Macie uses machine learning and pattern matching to discover and protect sensitive data, such as PII, in Amazon S3."
             },
             {
               "i": 15,
@@ -2508,7 +2570,7 @@
                 "AWS Config"
               ],
               "correct": [2],
-              "explanation": "Correct. Security Hub is a central security tool that aggregates findings from AWS services and partner tools across accounts and automates security checks."
+              "explanation": "Security Hub is a central security tool that aggregates findings from AWS services and partner tools across accounts and automates security checks."
             },
             {
               "i": 16,
@@ -2520,7 +2582,7 @@
                 "Amazon Detective"
               ],
               "correct": [3],
-              "explanation": "Correct. Detective analyzes, investigates and quickly identifies the root cause of security issues using machine learning and graphs over VPC Flow Logs, CloudTrail and GuardDuty data."
+              "explanation": "Detective analyzes, investigates and quickly identifies the root cause of security issues using machine learning and graphs over VPC Flow Logs, CloudTrail and GuardDuty data."
             },
             {
               "i": 17,
@@ -2532,7 +2594,7 @@
                 "Enable AWS Shield Advanced to block the sender"
               ],
               "correct": [2],
-              "explanation": "Correct. Suspected abuse from AWS resources, such as spam, port scanning, DoS, intrusion attempts, illegal content or malware, is reported to the AWS Abuse team through the abuse form or abuse@amazonaws.com."
+              "explanation": "Suspected abuse from AWS resources, such as spam, port scanning, DoS, intrusion attempts, illegal content or malware, is reported to the AWS Abuse team through the abuse form or abuse@amazonaws.com."
             },
             {
               "i": 18,
@@ -2544,7 +2606,7 @@
                 "The AWS Support team, through a support case"
               ],
               "correct": [1],
-              "explanation": "Correct. Registering as a seller in the Reserved Instance Marketplace is one of the tasks only the root user can perform, like changing account settings or closing the account."
+              "explanation": "Registering as a seller in the Reserved Instance Marketplace is one of the tasks only the root user can perform, like changing account settings or closing the account."
             },
             {
               "i": 19,
@@ -2556,7 +2618,7 @@
                 "AWS Trusted Advisor"
               ],
               "correct": [0],
-              "explanation": "Correct. IAM Access Analyzer defines a zone of trust (an account or an organization) and reports resources shared outside of it as findings."
+              "explanation": "IAM Access Analyzer defines a zone of trust (an account or an organization) and reports resources shared outside of it as findings."
             }
           ]
         },
@@ -2564,31 +2626,904 @@
           "n": 15,
           "title": "Machine Learning - Quiz",
           "total": 10,
-          "questions": []
+          "questions": [
+            {
+              "i": 1,
+              "text": "A social media app wants to automatically flag inappropriate user-uploaded images and detect faces in them. Which AWS service should it use?",
+              "choices": [
+                "Amazon Textract",
+                "Amazon Rekognition",
+                "Amazon Comprehend",
+                "Amazon Kendra"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Rekognition uses machine learning to find objects, people, text and scenes in images and videos, including content moderation, face detection and celebrity recognition."
+            },
+            {
+              "i": 2,
+              "text": "A company wants to automatically create subtitles for its videos and convert recorded customer service calls into text, removing personal information. Which AWS service should it use?",
+              "choices": [
+                "Amazon Polly",
+                "Amazon Translate",
+                "Amazon Comprehend",
+                "Amazon Transcribe"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Transcribe converts speech to text using automatic speech recognition (ASR), can redact PII and identifies languages automatically, which suits call transcription and subtitling."
+            },
+            {
+              "i": 3,
+              "text": "A news website wants to offer an audio version of every article, generated automatically from the article text. Which AWS service should it use?",
+              "choices": [
+                "Amazon Polly",
+                "Amazon Transcribe",
+                "Amazon Lex",
+                "Amazon Translate"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Polly turns text into lifelike speech using deep learning, so applications can talk."
+            },
+            {
+              "i": 4,
+              "text": "A company wants to localize its website and application content for international users, translating large volumes of text accurately. Which AWS service should it use?",
+              "choices": [
+                "Amazon Comprehend",
+                "Amazon Transcribe",
+                "Amazon Translate",
+                "Amazon Polly"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Translate provides natural and accurate language translation to localize content for international users."
+            },
+            {
+              "i": 5,
+              "text": "A company wants a cloud-based call center, with no upfront payment, where a bot understands what callers want and books appointments. Which combination of services should it use?",
+              "choices": [
+                "Amazon Lex and Amazon Polly",
+                "Amazon Connect and Amazon Lex",
+                "Amazon Connect and Amazon Translate",
+                "Amazon Transcribe and Amazon Personalize"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Amazon Connect is a cloud contact center that receives calls with no upfront payment, and Amazon Lex uses speech recognition and natural language understanding to detect the caller's intent."
+            },
+            {
+              "i": 6,
+              "text": "A company wants to analyze thousands of customer emails to find out whether customers feel positive or negative about its support service. Which AWS service should it use?",
+              "choices": [
+                "Amazon Comprehend",
+                "Amazon Kendra",
+                "Amazon Textract",
+                "Amazon Rekognition"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Comprehend is a fully managed natural language processing (NLP) service that finds insights in text, including sentiment, key phrases, entities and topics."
+            },
+            {
+              "i": 7,
+              "text": "A team of data scientists wants to label its own historical data, then build, train, tune and deploy a custom model that predicts exam scores. Which AWS service should it use?",
+              "choices": [
+                "Amazon Personalize",
+                "Amazon Comprehend",
+                "Amazon SageMaker AI",
+                "Amazon Bedrock"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "SageMaker AI is a fully managed service for developers and data scientists to label data, build, train, tune and deploy their own machine learning models."
+            },
+            {
+              "i": 8,
+              "text": "Employees want to ask questions in natural language, such as where the IT support desk is, and get answers from internal PDFs, Word documents and FAQs. Which AWS service should the company use?",
+              "choices": [
+                "Amazon Textract",
+                "Amazon Kendra",
+                "Amazon Comprehend",
+                "Amazon Lex"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Kendra is a fully managed, machine learning powered document search service that indexes documents and answers natural language questions."
+            },
+            {
+              "i": 9,
+              "text": "An online retailer wants to show each customer real-time product recommendations based on their browsing and purchases, without building its own ML model. Which AWS service should it use?",
+              "choices": [
+                "Amazon SageMaker AI",
+                "Amazon Comprehend",
+                "Amazon Kendra",
+                "Amazon Personalize"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Personalize is a fully managed ML service for real-time personalized recommendations, based on the same technology used by Amazon.com."
+            },
+            {
+              "i": 10,
+              "text": "An insurance company wants to automatically extract fields, tables and handwritten text from scanned claim forms. Which AWS service should it use?",
+              "choices": [
+                "Amazon Textract",
+                "Amazon Rekognition",
+                "Amazon Comprehend",
+                "Amazon Transcribe"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Textract extracts text, handwriting and data, including forms and tables, from scanned documents such as PDFs and images."
+            }
+          ]
         },
         {
           "n": 16,
           "title": "Account Management, Billing & Support - Quiz",
           "total": 17,
-          "questions": []
+          "questions": [
+            {
+              "i": 1,
+              "text": "A company uses AWS Organizations. It wants to make sure that no one in its production accounts, not even administrators, can use Amazon EMR. What should it use?",
+              "choices": [
+                "An IAM policy attached to each user in the production accounts",
+                "A service control policy (SCP) attached to the production OU",
+                "An AWS Config rule that detects EMR clusters",
+                "An AWS Service Catalog portfolio without EMR products"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "An SCP applied at the OU or account level restricts which actions the users and roles of those accounts can perform, including administrators, for example to block a service."
+            },
+            {
+              "i": 2,
+              "text": "An SCP that denies all Amazon S3 actions is attached to an OU containing a member account. The root user of that member account tries to list S3 buckets. What happens?",
+              "choices": [
+                "The request succeeds, because SCPs never apply to a root user",
+                "The request succeeds, because SCPs only affect IAM users",
+                "The request is denied, because the SCP also applies to the root user",
+                "The request is denied only if the account's own IAM policies also deny Amazon S3"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "An SCP inherited from an OU restricts every user and role in the member account, including its root user. SCPs do not apply to the management account."
+            },
+            {
+              "i": 3,
+              "text": "In an AWS Organization with consolidated billing, account B owns 5 EC2 Reserved Instances but runs only 3 matching instances. Account A runs 6 matching instances in the same AZ. How many instances in total are billed at the Reserved Instance rate?",
+              "choices": [
+                "5",
+                "3",
+                "6",
+                "9"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "With Reserved Instance discount sharing, the 2 unused reservations of account B apply to matching instances in account A, so 5 instances in total get the reserved rate."
+            },
+            {
+              "i": 4,
+              "text": "A company wants to set up and govern a secure, compliant multi-account AWS environment based on best practices in a few clicks, with ongoing policy enforcement and a compliance dashboard. Which service should it use?",
+              "choices": [
+                "AWS Organizations alone",
+                "AWS Trusted Advisor",
+                "AWS Resource Access Manager",
+                "AWS Control Tower"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Control Tower automates the setup of a best-practice multi-account environment, enforces policies with guardrails, detects violations and shows compliance in a dashboard. It runs on top of AWS Organizations."
+            },
+            {
+              "i": 5,
+              "text": "A company sets up a landing zone with AWS Control Tower using the default settings. Which of the following is created as part of it?",
+              "choices": [
+                "A Security OU with dedicated log archive and audit accounts",
+                "A separate AWS Organization for each new account",
+                "VPC peering connections between all the accounts",
+                "An Enterprise Support plan subscription for every enrolled account"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "The landing zone creates OUs, including a Security OU with isolated log archive and audit accounts, plus single sign-on access and preventive and detective guardrails."
+            },
+            {
+              "i": 6,
+              "text": "A company wants several of its AWS accounts to launch resources into the same VPC subnets owned by a central networking account, instead of duplicating networks. Which service should it use?",
+              "choices": [
+                "VPC peering",
+                "AWS Resource Access Manager (AWS RAM)",
+                "AWS Service Catalog",
+                "AWS PrivateLink"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "AWS RAM shares resources owned by one account, such as VPC subnets, Transit Gateways or Aurora databases, with other accounts or the organization to avoid duplication."
+            },
+            {
+              "i": 7,
+              "text": "Administrators want new AWS users to launch only pre-approved, properly configured and tagged resources, such as a standard RDS database, from a self-service portal. Which service should they use?",
+              "choices": [
+                "AWS Control Tower",
+                "AWS CloudFormation alone",
+                "AWS Service Catalog",
+                "AWS Marketplace"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "With Service Catalog, admins create products (CloudFormation templates) grouped in portfolios, and users launch only the products they are allowed to from a self-service portal."
+            },
+            {
+              "i": 8,
+              "text": "Two EC2 instances in different Availability Zones of the same region exchange a large amount of data. What is the best way to reduce the data transfer cost?",
+              "choices": [
+                "Attach Elastic IP addresses and use them for the traffic",
+                "Route the traffic through an internet gateway",
+                "Move one instance to another AWS Region",
+                "Use the private IP addresses of the instances"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Traffic between AZs costs less over private IPs than over public IPs. Traffic within the same AZ over private IPs is free, so private IPs give better savings and network performance."
+            },
+            {
+              "i": 9,
+              "text": "A company commits to a steady hourly spend for 3 years and wants the discount to apply across EC2 instance families, Regions, AWS Fargate and AWS Lambda. Which option should it choose?",
+              "choices": [
+                "EC2 Instance Savings Plan",
+                "Compute Savings Plan",
+                "Standard Reserved Instances",
+                "Spot Instances"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "A Compute Savings Plan gives up to 66% off in exchange for an hourly spend commitment, regardless of instance family, region, OS or tenancy, and it also applies to Fargate and Lambda."
+            },
+            {
+              "i": 10,
+              "text": "A company wants machine learning recommendations to right-size over-provisioned or under-provisioned EC2 instances, Auto Scaling groups, EBS volumes and Lambda functions. Which service should it use?",
+              "choices": [
+                "AWS Compute Optimizer",
+                "AWS Cost Explorer",
+                "AWS Cost Anomaly Detection",
+                "AWS Budgets"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Compute Optimizer uses machine learning on resource configurations and CloudWatch metrics to recommend optimal resources, reducing cost and improving performance."
+            },
+            {
+              "i": 11,
+              "text": "Before deploying anything, an architect wants to estimate the monthly and yearly cost of a planned solution with EC2 instances, EBS volumes and an Application Load Balancer. Which tool should they use?",
+              "choices": [
+                "AWS Cost Explorer",
+                "AWS Cost and Usage Report",
+                "AWS Pricing Calculator",
+                "AWS Budgets"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "The AWS Pricing Calculator estimates the cost of a planned architecture by configuring each service, such as EC2, EBS and Elastic Load Balancing."
+            },
+            {
+              "i": 12,
+              "text": "A finance team wants to visualize AWS costs over past months by service and forecast its usage for the next 12 months. Which tool should it use?",
+              "choices": [
+                "AWS Cost and Usage Report",
+                "AWS Pricing Calculator",
+                "CloudWatch billing alarms",
+                "AWS Cost Explorer"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Cost Explorer visualizes and analyzes cost and usage over time, recommends Savings Plans and forecasts usage up to 12 months ahead based on previous usage."
+            },
+            {
+              "i": 13,
+              "text": "A company wants an email alert when its forecasted monthly cost is expected to exceed its budget, and to track its Reserved Instance utilization. Which service should it use?",
+              "choices": [
+                "AWS Budgets",
+                "CloudWatch billing alarms",
+                "AWS Cost Anomaly Detection",
+                "AWS Cost and Usage Report"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "AWS Budgets alerts when actual or forecasted costs exceed a budget, and it supports cost, usage, reservation and Savings Plans budgets."
+            },
+            {
+              "i": 14,
+              "text": "A company wants to be alerted about unusual spikes in its AWS spending, with a root cause analysis, without having to define any thresholds. Which service should it use?",
+              "choices": [
+                "AWS Budgets",
+                "CloudWatch billing alarms",
+                "AWS Cost Anomaly Detection",
+                "AWS Trusted Advisor"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Cost Anomaly Detection uses machine learning to learn historical spending patterns and detect one-time spikes or continuous increases, with root cause analysis and SNS notifications."
+            },
+            {
+              "i": 15,
+              "text": "A team wants a CloudWatch alarm when its AWS Lambda concurrent executions get close to the account limit, and to request a limit increase from the same console. Which service should it use?",
+              "choices": [
+                "AWS Budgets",
+                "AWS Health Dashboard",
+                "AWS Cost Anomaly Detection",
+                "AWS Service Quotas"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Service Quotas lets you create CloudWatch alarms when usage approaches a quota, such as Lambda concurrent executions, and request a quota increase from its console."
+            },
+            {
+              "i": 16,
+              "text": "Which AWS service, with nothing to install, assesses an account and gives recommendations in six categories: cost optimization, performance, security, fault tolerance, service limits and operational excellence?",
+              "choices": [
+                "AWS Config",
+                "AWS Trusted Advisor",
+                "Amazon Inspector",
+                "AWS Compute Optimizer"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Trusted Advisor gives a high-level account assessment in these six categories. Basic Support includes the core checks; the full set of checks and API access require a paid plan such as Business Support+."
+            },
+            {
+              "i": 17,
+              "text": "A company runs business-critical workloads and needs a designated Technical Account Manager (TAM) and a response in under 15 minutes for production-critical issues. What is the most cost-effective support plan that meets these needs?",
+              "choices": [
+                "Basic Support",
+                "Business Support+",
+                "Enterprise Support",
+                "Unified Operations"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Enterprise Support adds a designated TAM and a response in under 15 minutes for production-critical cases, on top of all Business Support+ features."
+            }
+          ]
         },
         {
           "n": 17,
           "title": "Advanced Identity - Quiz",
           "total": 4,
-          "questions": []
+          "questions": [
+            {
+              "i": 1,
+              "text": "An application on an Amazon EC2 instance reads from Amazon S3 through an attached IAM role, so no access keys are stored on the instance. Which service issues the short-lived credentials the role provides?",
+              "choices": [
+                "Amazon Cognito",
+                "AWS Security Token Service (AWS STS)",
+                "AWS IAM Identity Center",
+                "AWS Key Management Service (AWS KMS)"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "STS creates temporary, limited-privilege credentials with an expiration. Assuming a role, including an EC2 instance role, goes through STS."
+            },
+            {
+              "i": 2,
+              "text": "A startup is launching a mobile app that could reach millions of users. Users must be able to sign up, or sign in with their Google or Facebook accounts. Which AWS service should the startup use?",
+              "choices": [
+                "An IAM user for each customer, placed in an IAM group",
+                "AWS IAM Identity Center",
+                "AWS Directory Service",
+                "Amazon Cognito"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Cognito provides a user directory for web and mobile app users, and supports login through social identity providers such as Google and Facebook."
+            },
+            {
+              "i": 3,
+              "text": "A company wants the workloads it runs on AWS to authenticate users against its existing on-premises Microsoft Active Directory. Which AWS service should it use?",
+              "choices": [
+                "AWS Directory Service",
+                "Amazon Cognito",
+                "AWS Security Token Service (AWS STS)",
+                "AWS Organizations"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "AWS Directory Service integrates Microsoft Active Directory with AWS. For example, AD Connector proxies requests to on-premises AD, and AWS Managed Microsoft AD can trust it."
+            },
+            {
+              "i": 4,
+              "text": "A company has 20 AWS accounts in AWS Organizations. Employees should use one login to reach the accounts they are assigned to, as well as business apps such as Salesforce. Which service meets this need?",
+              "choices": [
+                "Service control policies in AWS Organizations",
+                "Amazon Cognito",
+                "AWS IAM Identity Center",
+                "Simple AD in AWS Directory Service"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "IAM Identity Center (the successor to AWS Single Sign-On) gives one login for all accounts in an organization, SAML 2.0 apps and business cloud apps."
+            }
+          ]
         },
         {
           "n": 18,
           "title": "Other Services - Quiz",
           "total": 16,
-          "questions": []
+          "questions": [
+            {
+              "i": 1,
+              "text": "A company gives Amazon WorkSpaces desktops to employees in its California and Paris offices. All desktops run in the US East (N. Virginia) Region, and Paris users report high latency. What should the company do?",
+              "choices": [
+                "Move the Paris users to a larger WorkSpaces bundle with more CPU and memory",
+                "Put Amazon CloudFront in front of the WorkSpaces to cache the desktop sessions",
+                "Deploy WorkSpaces for the Paris users in a nearby Region, such as Europe (London)",
+                "Enable Multi-AZ for the existing WorkSpaces directory in US East (N. Virginia)"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "To minimize latency, deploy WorkSpaces in a Region close to each group of users, for example one in the US and one in Europe."
+            },
+            {
+              "i": 2,
+              "text": "A design school wants students to run a 3D modeling application from a web browser on any device, without giving each student a full virtual desktop. Which service fits best?",
+              "choices": [
+                "Amazon WorkSpaces Applications (formerly Amazon AppStream 2.0)",
+                "Amazon WorkSpaces",
+                "AWS Device Farm",
+                "Amazon EC2 Instance Connect"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "This service streams one desktop application to a web browser on any device, and lets you pick an instance type per application. There is no need to connect to a full VDI."
+            },
+            {
+              "i": 3,
+              "text": "A manufacturer wants millions of connected sensors to send telemetry securely to AWS and receive commands back, using a serverless publish/subscribe service built for devices. Which service should it use?",
+              "choices": [
+                "Amazon Simple Notification Service (Amazon SNS)",
+                "AWS Ground Station",
+                "Amazon Kinesis Data Streams",
+                "AWS IoT Core"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "IoT Core connects IoT devices to the AWS Cloud. It is serverless, scales to billions of devices, and offers publish/subscribe messaging between devices and apps."
+            },
+            {
+              "i": 4,
+              "text": "A developer is building a backend for a mobile app and wants a managed GraphQL API with real-time data subscriptions and offline data synchronization. Which service should the developer use?",
+              "choices": [
+                "Amazon API Gateway",
+                "AWS AppSync",
+                "Amazon Cognito",
+                "AWS Step Functions"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "AppSync stores and syncs data for mobile and web apps using GraphQL. It supports real-time subscriptions and offline data sync, and integrates with DynamoDB and Lambda."
+            },
+            {
+              "i": 5,
+              "text": "A small team wants one set of tools to build, deploy and host a full-stack web and mobile app, including authentication, storage, APIs and CI/CD. It does not want to wire each AWS service together itself. Which service should it use?",
+              "choices": [
+                "AWS Amplify",
+                "AWS Elastic Beanstalk",
+                "AWS AppSync",
+                "AWS CloudFormation"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Amplify is a set of tools and services for full-stack web and mobile apps. It configures a backend on services such as Cognito, S3, AppSync and Lambda for you."
+            },
+            {
+              "i": 6,
+              "text": "A developer with little infrastructure-as-code experience wants to design a serverless application by dragging resources onto a canvas and connecting them. The result must be a template that AWS CloudFormation can deploy. Which service should the developer use?",
+              "choices": [
+                "AWS Step Functions",
+                "AWS CloudFormation StackSets",
+                "AWS Infrastructure Composer",
+                "AWS Well-Architected Tool"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Infrastructure Composer lets you visually design serverless applications and generates CloudFormation-compatible infrastructure as code. It can also import existing CloudFormation or SAM templates to visualize them."
+            },
+            {
+              "i": 7,
+              "text": "A mobile team wants to test its Android and iOS app concurrently on many real phones and tablets, and get logs and screenshots of any bugs, without buying the devices. Which service should it use?",
+              "choices": [
+                "Amazon WorkSpaces",
+                "AWS Device Farm",
+                "AWS Fault Injection Service",
+                "AWS CodeBuild"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Device Farm is a fully managed service that tests web and mobile apps on real desktop browsers, phones and tablets. Tests run concurrently and produce reports, logs and screenshots."
+            },
+            {
+              "i": 8,
+              "text": "A company wants one place to define backup plans, with frequency and retention, that automatically back up its Amazon EC2, Amazon RDS, Amazon DynamoDB and Amazon EFS resources. It also needs cross-Region copies. Which service should it use?",
+              "choices": [
+                "AWS Elastic Disaster Recovery",
+                "Amazon S3 Lifecycle rules",
+                "Amazon Data Lifecycle Manager",
+                "AWS Backup"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "AWS Backup centrally manages and automates backups across AWS services through backup plans. It supports point-in-time recovery, cross-Region and cross-account backups."
+            },
+            {
+              "i": 9,
+              "text": "Which disaster recovery strategy has the lowest cost, in exchange for the longest recovery time?",
+              "choices": [
+                "Backup and restore",
+                "Pilot light",
+                "Warm standby",
+                "Multi-site (hot site)"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Only data is backed up to the cloud, and nothing runs until you restore it. That makes it the cheapest strategy and the slowest to recover."
+            },
+            {
+              "i": 10,
+              "text": "A company wants continuous block-level replication of its on-premises servers to low-cost staging resources in AWS. If the data center goes down, it must be able to fail over to AWS within minutes. Which service should it use?",
+              "choices": [
+                "AWS Backup",
+                "AWS DataSync",
+                "AWS Elastic Disaster Recovery (AWS DRS)",
+                "AWS Database Migration Service (AWS DMS)"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "DRS (formerly CloudEndure Disaster Recovery) continuously replicates physical, virtual and cloud servers into a low-cost staging area. It fails over within minutes and supports failback."
+            },
+            {
+              "i": 11,
+              "text": "During its migration, a company moves its self-managed MySQL database to Amazon RDS. It keeps the application's architecture unchanged, but gains managed backups and high availability. Which migration strategy is this?",
+              "choices": [
+                "Rehost",
+                "Refactor",
+                "Repurchase",
+                "Replatform"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Replatform (lift and reshape) keeps the core architecture but adopts some cloud optimizations, such as moving a database to RDS."
+            },
+            {
+              "i": 12,
+              "text": "A company wants to lift and shift hundreds of on-premises servers so they run natively on Amazon EC2 with minimal downtime. The data should replicate continuously until the company chooses to cut over. Which service should it use?",
+              "choices": [
+                "AWS Database Migration Service (AWS DMS)",
+                "AWS Application Migration Service (AWS MGN)",
+                "AWS Migration Evaluator",
+                "AWS DataSync"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "MGN (formerly CloudEndure Migration) rehosts physical, virtual or other-cloud servers on AWS. It replicates continuously to staging, then cuts over to EC2 when you are ready."
+            },
+            {
+              "i": 13,
+              "text": "Before approving a migration, a CFO wants a data-driven business case. It should use an agentless collector to discover the company's current on-premises servers, then project the costs of running them on AWS. Which service should the company use?",
+              "choices": [
+                "AWS Cost Explorer",
+                "AWS Application Migration Service (AWS MGN)",
+                "AWS Migration Evaluator",
+                "AWS Trusted Advisor"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Migration Evaluator discovers the on-premises footprint using an agentless collector or imported data. It then produces cost insights and a business case for migrating to AWS."
+            },
+            {
+              "i": 14,
+              "text": "A company wants to run controlled chaos engineering experiments, such as terminating EC2 instances or forcing an Amazon RDS failover, to see how its application reacts. Which service should it use?",
+              "choices": [
+                "AWS Fault Injection Service (AWS FIS)",
+                "AWS Elastic Disaster Recovery",
+                "Amazon CloudWatch",
+                "Amazon Inspector"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "FIS runs fault injection experiments on AWS workloads, based on chaos engineering, to uncover hidden bugs and performance bottlenecks."
+            },
+            {
+              "i": 15,
+              "text": "A company wants to orchestrate an order-fulfillment process across several AWS Lambda functions. The process needs retries, parallel steps and a manual approval step, and must be shown as a visual workflow. Which service should it use?",
+              "choices": [
+                "Amazon Simple Queue Service (Amazon SQS)",
+                "Amazon EventBridge",
+                "AWS Infrastructure Composer",
+                "AWS Step Functions"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Step Functions builds serverless visual workflows to orchestrate Lambda functions and other services. It supports sequencing, parallel steps, conditions, error handling and human approval."
+            },
+            {
+              "i": 16,
+              "text": "A weather-forecasting startup operates its own satellites. It wants to download satellite data directly into its AWS VPC for processing, without building its own antennas. Which service should it use?",
+              "choices": [
+                "AWS IoT Core",
+                "AWS Ground Station",
+                "AWS Direct Connect",
+                "AWS Outposts"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Ground Station is a fully managed global network of satellite ground stations near AWS Regions. You can download satellite data into your VPC, S3 or EC2 within seconds."
+            }
+          ]
         },
         {
           "n": 19,
           "title": "AWS Architecting & Ecosystem - Quiz",
           "total": 15,
-          "questions": []
+          "questions": [
+            {
+              "i": 1,
+              "text": "A company's monolithic application goes down completely whenever its image-processing module crashes. Which AWS cloud design principle should it apply to prevent this?",
+              "choices": [
+                "Scale vertically to larger instances",
+                "Loose coupling",
+                "Disposable resources",
+                "Test systems at production scale"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Split the monolith into smaller, loosely coupled components, for example linked through SQS or SNS, so a failure in one component does not cascade to the others."
+            },
+            {
+              "i": 2,
+              "text": "A DevOps team defines all infrastructure in AWS CloudFormation templates, deploys small and reversible changes several times a day, and holds a review after each failure. Which Well-Architected pillar's design principles is it applying?",
+              "choices": [
+                "Security",
+                "Performance Efficiency",
+                "Cost Optimization",
+                "Operational Excellence"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Performing operations as code, making frequent small reversible changes and learning from operational failures are Operational Excellence design principles."
+            },
+            {
+              "i": 3,
+              "text": "To reduce the risk of data exposure, a company replaces manual queries on production databases with automated dashboards, so employees rarely need direct access to the data. Which Security pillar design principle is this?",
+              "choices": [
+                "Keep people away from data",
+                "Enable traceability",
+                "Implement a strong identity foundation",
+                "Apply security at all layers"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "This principle reduces or eliminates the need for direct access to data or manual processing of it."
+            },
+            {
+              "i": 4,
+              "text": "Which pair of design principles belongs to the Reliability pillar of the AWS Well-Architected Framework?",
+              "choices": [
+                "Democratize advanced technologies and use serverless architectures",
+                "Adopt a consumption model and analyze and attribute expenditure",
+                "Test recovery procedures and automatically recover from failure",
+                "Perform operations as code and refine operations procedures frequently"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "Reliability principles include testing recovery procedures, recovering from failure automatically, scaling horizontally, not guessing capacity, and managing change through automation."
+            },
+            {
+              "i": 5,
+              "text": "What does the Performance Efficiency design principle called 'mechanical sympathy' mean?",
+              "choices": [
+                "Automatically replace failed hardware without human intervention",
+                "Understand how AWS services work and pick the technology that best fits the workload",
+                "Move workloads to newer, more energy-efficient hardware as it becomes available",
+                "Keep spare capacity running at all times to absorb traffic spikes"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "Mechanical sympathy means being aware of all AWS services and using the approach that best matches what you are trying to achieve."
+            },
+            {
+              "i": 6,
+              "text": "A company's AWS bill keeps growing, but it cannot tell which of its applications is responsible. Which Cost Optimization design principle and practice address this?",
+              "choices": [
+                "Analyze and attribute expenditure, by tagging resources",
+                "Adopt a consumption model, by moving workloads to AWS Lambda",
+                "Measure overall efficiency, by adding Amazon CloudWatch alarms",
+                "Stop spending money on data center operations, by closing data centers"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "Tagging resources, for example with cost allocation tags, lets you attribute costs to each application and measure its return on investment."
+            },
+            {
+              "i": 7,
+              "text": "A company wants to reduce the environmental impact of its AWS workloads. Which action best matches the Sustainability pillar?",
+              "choices": [
+                "Provision EC2 capacity for peak load at all times so users never wait",
+                "Keep all data in S3 Standard in case it is ever needed quickly",
+                "Run a full-size copy of every workload in a second Region at all times",
+                "Use Auto Scaling and Graviton-based instances to minimize idle capacity"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Maximizing utilization with Auto Scaling, and using energy-efficient instances such as Graviton, are Sustainability practices."
+            },
+            {
+              "i": 8,
+              "text": "A solutions architect wants to review a production workload against the six Well-Architected pillars by answering questions about it. The review should produce an improvement plan that lists high and medium risks. Which tool should the architect use?",
+              "choices": [
+                "AWS Trusted Advisor",
+                "AWS Config",
+                "AWS Well-Architected Tool",
+                "AWS Security Hub"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "The free Well-Architected Tool reviews a workload through questions on the six pillars. It then shows high and medium risks, an improvement plan and links to documentation."
+            },
+            {
+              "i": 9,
+              "text": "A company must report the carbon emissions generated by its AWS usage, broken down by service and geography, and track them over time. Which tool should it use?",
+              "choices": [
+                "AWS Customer Carbon Footprint Tool",
+                "AWS Cost Explorer",
+                "AWS Well-Architected Tool",
+                "Amazon CloudWatch"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "This tool tracks, measures, reviews and forecasts the carbon emissions of your AWS usage, by geography and by service. It is found in the Billing and Cost Management console."
+            },
+            {
+              "i": 10,
+              "text": "Which AWS Cloud Adoption Framework (AWS CAF) perspective acts as the bridge between technology and business, and focuses on culture, organizational structure, leadership and workforce?",
+              "choices": [
+                "Business",
+                "People",
+                "Governance",
+                "Operations"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "The People perspective bridges technology and business. It helps organizations evolve toward a culture of continuous growth and learning."
+            },
+            {
+              "i": 11,
+              "text": "A company is about to migrate 200 on-premises servers to Amazon EC2. According to AWS best practices, when should it right size its instances?",
+              "choices": [
+                "Only after the migration, once a year during budget planning",
+                "Only before the migration, because instance sizes then stay fixed",
+                "Never, because picking the largest instance type avoids performance problems",
+                "Before the migration, and continuously afterward as requirements change"
+              ],
+              "correct": [
+                3
+              ],
+              "explanation": "Right size before a cloud migration and continuously afterward, using tools such as CloudWatch, Cost Explorer and Trusted Advisor."
+            },
+            {
+              "i": 12,
+              "text": "A company needs a preconfigured AMI that includes a third-party firewall, and wants the software charges to appear on its AWS bill. Where should it get the AMI?",
+              "choices": [
+                "AWS Solutions Library",
+                "AWS Partner Network (APN)",
+                "AWS Marketplace",
+                "AWS re:Post"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "AWS Marketplace is a digital catalog of third-party software such as custom AMIs, CloudFormation templates, SaaS and containers. Purchases appear on your AWS bill."
+            },
+            {
+              "i": 13,
+              "text": "Which statement about AWS re:Post is correct?",
+              "choices": [
+                "It is the fastest way to get help during a production outage",
+                "It is a community Q&A service whose answers are reviewed by experts",
+                "It is the right place to share proprietary details with AWS Support",
+                "It is a paid service that requires the Business Support plan or higher"
+              ],
+              "correct": [
+                1
+              ],
+              "explanation": "re:Post is an AWS-managed Q&A service with crowdsourced, expert-reviewed answers, and it replaces the old AWS Forums. Unanswered questions from Premium Support customers are passed to AWS Support engineers."
+            },
+            {
+              "i": 14,
+              "text": "A developer wants AWS articles that answer the most frequently asked questions, such as how to troubleshoot Amazon S3 replication, with step-by-step resolutions. Where should the developer look?",
+              "choices": [
+                "AWS re:Post Knowledge Center",
+                "AWS Health Dashboard",
+                "AWS Whitepapers & Guides",
+                "AWS Trusted Advisor"
+              ],
+              "correct": [
+                0
+              ],
+              "explanation": "The Knowledge Center, part of AWS re:Post, contains the most frequent and common questions and requests. Each article gives a question and its resolution."
+            },
+            {
+              "i": 15,
+              "text": "An enterprise wants a team of AWS experts to operate its AWS infrastructure 24/7. The team should handle patching, monitoring, change requests and backups, so that staff can focus on business goals. What should the enterprise use?",
+              "choices": [
+                "AWS Systems Manager",
+                "A Technical Account Manager with Enterprise Support",
+                "AWS Managed Services (AMS)",
+                "AWS Trusted Advisor"
+              ],
+              "correct": [
+                2
+              ],
+              "explanation": "AMS provides a team of AWS experts who manage and operate your infrastructure, including change requests, monitoring, patching, security and backups, 24/365."
+            }
+          ]
         }
       ]
     </script>
@@ -2620,6 +3555,16 @@
           byId("warning").textContent =
             "Your browser could not save progress. Scores are available for this session.";
         }
+      }
+      function icon(kind) {
+        const span = document.createElement("span");
+        span.innerHTML =
+          '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="8.5"/>' +
+          (kind === "ok"
+            ? '<path d="M6.2 10.4l2.5 2.5 5-5.4"/>'
+            : '<path d="M7 7l6 6M13 7l-6 6"/>') +
+          "</svg>";
+        return span;
       }
       function el(tag, text, cls) {
         const item = document.createElement(tag);
@@ -2732,6 +3677,7 @@
         wrap.append(btn, list);
         sel.hidden = true;
         sel.after(wrap);
+        sel._sync = sync;
         sync();
       }
       function same(a, b) {
@@ -2807,19 +3753,31 @@
               body.append(label);
             }
             if (reveal) {
-              const feedback = el("div", undefined, "feedback");
-              feedback.append(
-                el(
-                  "strong",
-                  (q.correct.length > 1
-                    ? "Correct answers: "
-                    : "Correct answer: ") +
-                    q.correct
-                      .map((i) => String.fromCharCode(65 + i))
-                      .join(", "),
-                ),
-                el("p", q.explanation),
+              const ok = graded && same(previous, q.correct);
+              const letters = q.correct
+                .map((i) => String.fromCharCode(65 + i))
+                .join(", ");
+              const answerText =
+                (q.correct.length > 1 ? "Correct answers: " : "Correct answer: ") +
+                letters;
+              const feedback = el(
+                "div",
+                undefined,
+                "feedback" + (graded ? (ok ? " ok" : " bad") : ""),
               );
+              const head = el("strong", undefined, "fb-head");
+              if (ok) {
+                const res = el("span", undefined, "fb-res fb-ok");
+                res.append("Correct", icon("ok"));
+                head.append(res);
+              } else if (graded) {
+                const res = el("span", undefined, "fb-res fb-bad");
+                res.append("Wrong", icon("bad"));
+                head.append(res, el("span", answerText, "fb-ans"));
+              } else {
+                head.append(el("span", answerText, "fb-ans"));
+              }
+              feedback.append(head, el("p", q.explanation));
               body.append(feedback);
             }
             if (mode.value === "practice" && !graded) {
@@ -2858,6 +3816,46 @@
         byId("meter").style.width =
           (count ? (answered * 100) / count : 0) + "%";
       }
+      const resetBox = byId("reset");
+      function showReset(confirming) {
+        resetBox.replaceChildren();
+        if (!confirming) {
+          const b = el("button", "Reset progress", "ghost");
+          b.type = "button";
+          b.onclick = () => showReset(true);
+          resetBox.append(b);
+          return;
+        }
+        const yes = el("button", "Yes, reset", "ghost danger");
+        const no = el("button", "Cancel", "ghost");
+        yes.type = no.type = "button";
+        yes.onclick = doReset;
+        no.onclick = () => showReset(false);
+        resetBox.append(el("span", "Clear all saved progress?", "rs-q"), yes, no);
+      }
+      function doReset() {
+        byId("warning").textContent = "";
+        try {
+          const keys = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k.startsWith("aws-clf-section-practice")) keys.push(k);
+          }
+          keys.forEach((k) => localStorage.removeItem(k));
+        } catch {
+          byId("warning").textContent =
+            "Your browser blocked clearing saved progress.";
+        }
+        answers = {};
+        section.value = "1";
+        mode.value = "practice";
+        section._sync();
+        mode._sync();
+        showReset(false);
+        render();
+        window.scrollTo(0, 0);
+      }
+      showReset(false);
       section.onchange = mode.onchange = () => {
         save();
         render();

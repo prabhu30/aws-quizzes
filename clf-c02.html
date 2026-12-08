@@ -463,6 +463,10 @@
         font-size: 13px;
         color: #d5dded;
       }
+      .rs-actions {
+        display: flex;
+        gap: 8px;
+      }
       .ghost {
         font: inherit;
         font-size: 13px;
@@ -3831,7 +3835,10 @@
         yes.type = no.type = "button";
         yes.onclick = doReset;
         no.onclick = () => showReset(false);
-        resetBox.append(el("span", "Clear all saved progress?", "rs-q"), yes, no);
+        const actions = document.createElement("div");
+        actions.className = "rs-actions";
+        actions.append(yes, no);
+        resetBox.append(el("span", "Clear all saved progress?", "rs-q"), actions);
       }
       function doReset() {
         byId("warning").textContent = "";

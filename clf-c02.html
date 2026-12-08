@@ -456,16 +456,23 @@
         display: flex;
         justify-content: flex-end;
         align-items: center;
-        flex-wrap: wrap;
-        gap: 8px;
+        flex-wrap: nowrap;
+        gap: 12px;
       }
       .rs-q {
-        font-size: 13px;
+        font-size: 12px;
         color: #d5dded;
+        white-space: nowrap;
       }
       .rs-actions {
         display: flex;
-        gap: 8px;
+        flex-shrink: 0;
+        gap: 4px;
+      }
+      .rs-actions .ghost {
+        font-size: 12px;
+        padding: 4px 7px;
+        white-space: nowrap;
       }
       .ghost {
         font: inherit;
